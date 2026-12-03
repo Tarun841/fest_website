@@ -1,0 +1,7 @@
+.logo {
+  display: block;
+  height: auto;
+  /* the glow extends a little past the artwork box */
+  overflow: visible;
+  user-select: none;
+}

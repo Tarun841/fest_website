@@ -1,0 +1,42 @@
+/*
+ * Shared glass surface. Add `glass` to any element (it must be able to hold a
+ * ::before). Variants: `glass--strong` for panels that sit over busy content
+ * (e.g. the mobile menu) and need more opacity for legibility.
+ */
+.glass {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-fill), var(--glass-tint);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* light-catching gradient rim, drawn inside the border radius */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-rim);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass--strong {
+  background: var(--glass-fill), var(--glass-tint-strong);
+}
+
+/* Browsers without backdrop-filter: fall back to a solid, readable surface */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--surface-dark);
+  }
+}

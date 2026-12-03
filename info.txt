@@ -1,0 +1,70 @@
+Act as an expert creative frontend developer and UI/UX designer. Build a premium, cinematic coming-soon website for ZEITGEIST'26, a National-Level Technical Carnival organized by the Department of CSE, UCEK, JNTUK.
+
+Use the attached image as the design reference, but make the website more polished, immersive, and minimal.
+
+1. Website Layout
+
+- Full-screen, single-page website.
+- No navigation bar, menus, buttons, footer, or unnecessary sections.
+- No games or additional elements.
+- No scrolling.
+- Everything perfectly centered horizontally and vertically.
+
+2. Main Content
+
+Display the following in the center:
+
+- Original ZEITGEIST logo.
+- ZEITGEIST'26 in premium futuristic typography.
+- COMING SOON with a subtle cinematic reveal animation.
+- A National-Level Technical Carnival.
+- Department of CSE | UCEK | JNTUK in small, elegant typography.
+
+3. Cinematic Moving Background
+
+The background is the most important part of the website.
+
+- Create a high-quality, continuously moving, video-like background.
+- Use flowing, three-dimensional silk-like energy waves inspired by the reference image.
+- Use black, deep purple, electric blue, and cyan.
+- No CSS gradient backgrounds.
+- No cheap glowing circles, generic particles, or basic CSS wave animations.
+- Use Three.js, WebGL, custom shaders, or an actual high-resolution seamless background video.
+- The movement should be slow, fluid, realistic, and cinematic.
+- Maintain sufficient dark space behind the text for readability.
+- Ensure seamless looping without noticeable transitions.
+
+4. Visual Quality
+
+- Premium futuristic aesthetic.
+- Minimal and sophisticated, not overly decorative.
+- Crisp typography with restrained lighting effects.
+- No excessive neon borders or glowing text.
+- Aim for the visual quality of an Apple product launch or an award-winning Awwwards website.
+
+5. Animations
+
+- Smooth logo entrance.
+- Cinematic text reveal on page load.
+- Continuous fluid background movement.
+- Subtle depth and lighting effects.
+- No distracting or repetitive text animations.
+
+6. Technical Requirements
+
+- React + Vite.
+- Three.js or WebGL for the cinematic background.
+- Fully responsive across desktop, tablet, and mobile.
+- Target smooth 60 FPS animation on capable devices.
+- Optimize GPU usage and loading performance.
+- Provide a high-quality static fallback for unsupported devices.
+- Respect reduced-motion accessibility preferences.
+- No paid libraries or assets.
+
+7. Final Deliverable
+
+Generate the complete, runnable website with all necessary source files, components, assets, and installation instructions.
+
+Do not simply place the reference image as the background. Recreate the experience using real animated visuals and actual HTML text.
+
+Prioritize visual quality over adding features. The website should feel like a cinematic technology festival announcement, not a generic coming-soon template.

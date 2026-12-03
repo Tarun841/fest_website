@@ -1,0 +1,103 @@
+/*
+ * Design tokens — from the ZEITGEIST'26 design specification ("color codes.txt").
+ * Logo colours (cyan/blue) are kept separate from UI accents (purple/magenta).
+ * Do not introduce colours that are not listed here.
+ */
+:root {
+  /* Background */
+  --bg-primary: #080014;
+  --bg-secondary: #100020;
+  --bg-depth: #18002e;
+  --bg-ambient: #350078;
+  --surface-dark: #0d001c;
+  --border: #493064;
+
+  /* Logo (cyan / electric blue only) */
+  --logo-bright-cyan: #00f8fe;
+  --logo-neon-cyan: #00e0f0;
+  --logo-sky-blue: #0080f0;
+  --logo-electric-blue: #0048e8;
+  --logo-cyan-highlight: #00f5ff;
+  --logo-gradient: linear-gradient(135deg, #00f8fe 0%, #00e0f0 35%, #0080f0 70%, #0048e8 100%);
+
+  /* Website UI accents (purple / magenta) */
+  --ui-neon-purple: #8b5cf6;
+  --ui-indigo: #7b2cff;
+  --ui-neon-magenta: #d946ff;
+  --ui-deep-purple: #6500ff;
+  --ui-hot-magenta: #a100ff;
+  --ui-pink: #ff65e8;
+
+  /* 3D ribbon */
+  --ribbon-pink: #ff65e8;
+  --ribbon-magenta: #a100ff;
+  --ribbon-purple: #6500ff;
+  --ribbon-blue: #164bff;
+  --ribbon-cyan: #00e5ff;
+
+  /* Typography colours */
+  --text-primary: #ffffff;
+  --text-secondary: #e9dfff;
+  --text-muted: #b9a9ce;
+  --text-accent: #00f5ff;
+  --text-dark: #160024;
+
+  /* Navigation */
+  --nav-active-text: #e9dfff;
+  --nav-underline: #d000ff;
+
+  /* Buttons */
+  --button-primary-bg: #dda6ff;
+  --button-primary-text: #160024;
+  --button-secondary-border: #d9a0ff;
+  --button-secondary-text: #ffffff;
+
+  /*
+   * Glassmorphism — one recipe for every glass surface (navbar, menus,
+   * secondary buttons, icon chips). Built only from the palette above.
+   */
+  --glass-blur: blur(18px) saturate(160%);
+  --glass-fill: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--text-primary) 9%, transparent),
+    color-mix(in srgb, var(--text-primary) 2%, transparent)
+  );
+  --glass-tint: color-mix(in srgb, var(--bg-ambient) 24%, transparent);
+  /* near-opaque: nested panels can't blur (a parent backdrop-filter blocks it) */
+  --glass-tint-strong: color-mix(in srgb, var(--surface-dark) 94%, transparent);
+  --glass-border: color-mix(in srgb, var(--border) 90%, transparent);
+  --glass-rim: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--text-primary) 38%, transparent),
+    transparent 38%,
+    transparent 62%,
+    color-mix(in srgb, var(--ui-neon-purple) 55%, transparent)
+  );
+  --glass-highlight: inset 0 1px 0 color-mix(in srgb, var(--text-primary) 16%, transparent);
+  --glass-shadow: 0 14px 40px -14px color-mix(in srgb, var(--bg-primary) 92%, transparent);
+  --glass-hover: color-mix(in srgb, var(--text-primary) 7%, transparent);
+
+  /* Glow */
+  --glow-logo-cyan: #00f5ff;
+  --glow-logo-blue: #0080f0;
+  --glow-ui-purple: #7b2cff;
+  --glow-ui-magenta: #d946ff;
+
+  /*
+   * Fonts — matched to the reference design (r1/r2):
+   *  Inter: navigation, body, buttons
+   *  Play Bold (slanted 13deg): hero heading
+   *  Krona One: ZEITGEIST'26 brand name in the navbar
+   */
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Play', 'Inter', sans-serif;
+  --font-brand: 'Krona One', 'Inter', sans-serif;
+  --display-slant: -13deg;
+
+  /*
+   * Design scale: 1 unit = 1px of the 995px-wide reference design at the
+   * current viewport width. useDesignScale() keeps this exact (excludes the
+   * scrollbar); the vw fallback applies before JS runs.
+   */
+  --s: calc(100vw / 995);
+}

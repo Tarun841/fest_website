@@ -1,0 +1,310 @@
+# ZEITGEIST’26 – LANDING PAGE DESIGN SPECIFICATION
+
+## 1. Overall Design Theme
+
+- Design Style: Futuristic, Neon, Dark Tech
+- Visual Identity: Premium, Modern, Technical
+- Main Background: Deep Purple / Black
+- Primary Visual: Glossy 3D flowing ribbon
+- Logo Theme: Cyan and Electric Blue
+- UI Accent Theme: Purple and Magenta
+- Layout: Full-screen hero landing page
+- Overall Appearance: Clean, immersive and professional
+
+IMPORTANT:
+The logo must retain its original Cyan and Electric Blue identity. Purple and Magenta should be used for the website UI and 3D ribbon, NOT as logo gradient colors.
+
+---
+
+## 2. Main Background Color Palette
+
+| Element | HEX Code |
+|---|---|
+| Primary Background | #080014 |
+| Secondary Background | #100020 |
+| Depth Background | #18002E |
+| Purple Ambient Glow | #350078 |
+| Dark Surface | #0D001C |
+| Border | #493064 |
+
+Usage:
+- Primary Background: Entire landing page.
+- Secondary Background: Sections and content areas.
+- Depth Background: Cards and layered surfaces.
+- Purple Ambient Glow: Background lighting and edge effects.
+- Border: Navigation and card outlines.
+
+---
+
+## 3. ZEITGEIST’26 Logo Color Palette
+
+The logo must follow the supplied reference image.
+
+### Primary Logo Colors
+
+| Color | HEX Code | Usage |
+|---|---|---|
+| Bright Cyan | #00F8FE | Main shield outline |
+| Neon Cyan | #00E0F0 | Internal shield arcs |
+| Sky Blue | #0080F0 | Blue transitions |
+| Electric Blue | #0048E8 | Darker blue edges |
+| Cyan Highlight | #00F5FF | Bright logo highlights |
+
+### Logo Gradient
+
+Use a Cyan-to-Blue gradient only.
+
+linear-gradient(
+  135deg,
+  #00F8FE 0%,
+  #00E0F0 35%,
+  #0080F0 70%,
+  #0048E8 100%
+);
+
+### Logo Glow
+
+- Primary Glow: #00F5FF
+- Secondary Glow: #0080F0
+- Outer Glow: #0048E8
+
+CSS:
+
+filter: drop-shadow(0 0 12px #00E5FF)
+        drop-shadow(0 0 25px #007BFF);
+
+### Logo Requirements
+
+1. Use the original ZEITGEIST’26 shield design.
+2. Use SVG vector format.
+3. Keep the background transparent.
+4. Maintain original shield proportions and internal arcs.
+5. Keep the logo wordmark Cyan.
+6. Use Cyan and Blue only for the logo.
+7. Do not introduce Purple, Pink or Magenta into the logo.
+8. Maintain the same logo appearance in the navbar and hero section.
+
+---
+
+## 4. Website UI Accent Colors
+
+These colors are separate from the logo palette.
+
+| Color | HEX Code | Usage |
+|---|---|---|
+| Neon Purple | #8B5CF6 | UI highlights |
+| Indigo | #7B2CFF | Purple glow |
+| Neon Magenta | #D946FF | Accent highlights |
+| Deep Purple | #6500FF | Visual depth |
+| Hot Magenta | #A100FF | Ribbon effects |
+| Pink Highlight | #FF65E8 | Ribbon highlights |
+
+Usage:
+- Navigation active indicator.
+- Button borders and hover effects.
+- Background ambient lighting.
+- Section highlights.
+- Decorative UI elements.
+
+---
+
+## 5. 3D Ribbon Gradient
+
+The central 3D ribbon should maintain the glossy purple, pink and blue appearance from the reference.
+
+### Ribbon Colors
+
+| Color | HEX Code |
+|---|---|
+| Pink Highlight | #FF65E8 |
+| Neon Magenta | #A100FF |
+| Deep Purple | #6500FF |
+| Electric Blue | #164BFF |
+| Neon Cyan | #00E5FF |
+
+### Ribbon Gradient
+
+linear-gradient(
+  135deg,
+  #FF65E8 0%,
+  #A100FF 30%,
+  #6500FF 50%,
+  #164BFF 75%,
+  #00E5FF 100%
+);
+
+Requirements:
+- Glossy liquid-like appearance.
+- Smooth flowing curves.
+- 3D depth and reflections.
+- Soft neon lighting.
+- Subtle movement animation.
+- Avoid overlapping important hero content.
+
+---
+
+## 6. Typography Colors
+
+| Element | HEX Code |
+|---|---|
+| Primary Text | #FFFFFF |
+| Secondary Text | #E9DFFF |
+| Muted Text | #B9A9CE |
+| Accent Text | #00F5FF |
+| Dark Text | #160024 |
+
+### Font Recommendation
+- Primary Font: Poppins
+- Alternative: Montserrat
+
+Font Weights:
+- Hero Heading: Extra Bold (800)
+- Section Headings: Semi Bold (600)
+- Navigation: Medium (500)
+- Body Text: Regular (400)
+- Buttons: Semi Bold (600)
+
+---
+
+## 7. Navigation Bar
+
+Position: Top of the landing page.
+
+Design:
+- Rounded pill-shaped container.
+- Dark transparent purple background.
+- Subtle glass effect.
+- Thin purple border.
+- Logo and ZEITGEIST’26 wordmark on the left.
+- Navigation links in the center.
+- Register Now button on the right.
+
+Navigation Items:
+- Home
+- About
+- Events
+- Workshops
+- Gallery
+- Contact
+
+Active Navigation:
+- Text: #E9DFFF
+- Underline: #D000FF
+- Underline Thickness: 2–3px
+
+---
+
+## 8. Hero Section Layout
+
+### Left Section
+
+Content:
+- WELCOME TO
+- ZEITGEIST’26
+- A National-Level Technical Carnival
+
+Buttons:
+- Register Now
+- Explore Events
+
+Social Icons:
+- Instagram
+- YouTube
+- LinkedIn
+- X
+
+Design:
+- Large bold typography.
+- White hero heading.
+- Subtle purple glow.
+- Proper spacing between heading, subtitle and buttons.
+
+### Center Section
+
+- Large glossy 3D ribbon.
+- Purple, Magenta, Blue and Cyan colors.
+- Smooth liquid-like curves.
+- 3D depth and lighting.
+- Positioned between hero text and logo.
+- Maintain visual balance.
+
+### Right Section
+
+- Display the original ZEITGEIST’26 vector shield.
+- Center the shield within the available space.
+- Place the ZEITGEIST’26 wordmark below the shield.
+- Use Cyan and Electric Blue logo colors.
+- Apply subtle Cyan and Blue glow.
+- No vertical divider.
+- No additional About section content.
+
+---
+
+## 9. Button Specifications
+
+### Primary Button – Register Now
+
+- Background: #DDA6FF
+- Text: #160024
+- Border: None
+- Border Radius: 999px
+
+### Secondary Button – Explore Events
+
+- Background: Transparent
+- Text: #FFFFFF
+- Border: #D9A0FF
+- Border Radius: 999px
+
+Hover Effects:
+- Subtle purple glow.
+- Smooth transitions.
+- Slight brightness increase.
+
+---
+
+## 10. Glow Effects
+
+### Logo Glow
+- Cyan: #00F5FF
+- Blue: #0080F0
+
+### Website UI Glow
+- Purple: #7B2CFF
+- Magenta: #D946FF
+
+### Ribbon Glow
+- Pink: #FF65E8
+- Blue: #164BFF
+- Cyan: #00E5FF
+
+Use glow effects selectively. Avoid excessive lighting.
+
+---
+
+## 11. Development Guidelines
+
+1. Use React reusable components.
+2. Use SVG for the original logo.
+3. Store all color values in CSS variables.
+4. Keep logo colors separate from UI accent colors.
+5. Use CSS animations for the 3D ribbon where appropriate.
+6. Maintain responsive layouts for desktop, tablet and mobile.
+7. Optimize image assets and animations.
+8. Maintain consistent typography, spacing and button styles.
+9. Use the same design system across all website pages.
+10. Avoid introducing unrelated colors.
+
+---
+
+## 12. Important Branding Rules
+
+- The original logo identity is Cyan and Electric Blue.
+- The website UI identity is Dark Purple and Black.
+- The 3D ribbon identity is Purple, Magenta, Blue and Cyan.
+- Never apply the website's Purple-Magenta gradient to the original logo.
+- Do not modify the original shield geometry.
+- Use the same logo colors throughout the website.
+- Maintain a premium futuristic technical-carnival appearance.
+
+END OF DESIGN SPECIFICATION

@@ -1,0 +1,34 @@
+.list {
+  display: flex;
+  align-items: center;
+  gap: var(--social-gap, 18px);
+}
+
+/* frosted glass chip around each icon (surface from .glass) */
+.link {
+  display: grid;
+  place-items: center;
+  width: var(--social-chip, 40px);
+  height: var(--social-chip, 40px);
+  border-radius: 50%;
+  color: var(--text-primary);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.link:hover {
+  color: var(--text-accent);
+  border-color: var(--button-secondary-border);
+  box-shadow:
+    var(--glass-highlight),
+    0 0 1em color-mix(in srgb, var(--glow-ui-purple) 45%, transparent);
+  transform: translateY(-1px);
+}
+
+.icon {
+  width: var(--social-size, 18px);
+  height: var(--social-size, 18px);
+}
