@@ -24,7 +24,11 @@ export function useReveal() {
           }
         })
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      // threshold 0: tall sections (e.g. the events grid on phones) reveal as
+      // soon as they enter, instead of after a large part is on screen
+      // positive bottom margin: start just before it scrolls in, so a user
+      // scrolling quickly never sees a blank area
+      { rootMargin: '0px 0px 12% 0px', threshold: 0 },
     )
     // wait a frame so the new page's DOM is in place
     const raf = requestAnimationFrame(() => {

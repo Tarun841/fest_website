@@ -53,11 +53,12 @@
 
 .section {
   position: relative;
-  padding-block: clamp(56px, 7vw, 92px);
+  /* compact rhythm: ~56px between sections on phones, ~110px on desktop */
+  padding-block: clamp(28px, 3.8vw, 56px);
 }
 
 .section--tight {
-  padding-block: clamp(36px, 5vw, 60px);
+  padding-block: clamp(20px, 3vw, 40px);
 }
 
 /* Faint fragment of the hero ribbon, echoed behind sections */
@@ -186,6 +187,11 @@
   color: var(--text-secondary);
 }
 
+/* a sub-heading that follows content inside a card gets breathing room */
+.card > * + h3 {
+  margin-top: 24px;
+}
+
 /* Bulleted list with accent markers */
 .list {
   display: grid;
@@ -242,10 +248,10 @@ section[id] {
 /* Entrance reveal (enabled by useReveal; content is visible without it) */
 .reveal-ready [data-reveal] {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(16px);
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-ready [data-reveal].is-revealed {
@@ -263,4 +269,29 @@ section[id] {
 /* ribbon echoes extend past the edges: clip them without creating a scroller */
 #main {
   overflow-x: clip;
+}
+
+/*
+ * Hover for informational glass cards (about, team, sponsors, contact, facts):
+ * a gentle lift and brighter edge. Event cards (links) get a stronger effect
+ * in EventCard.module.css. Pointer devices only, so touch never sticks.
+ */
+.card,
+.hover-card {
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card.glass:hover,
+  .hover-card.glass:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--ui-neon-purple) 65%, transparent);
+    box-shadow:
+      var(--glass-highlight),
+      0 18px 40px -20px color-mix(in srgb, var(--glow-ui-purple) 75%, transparent),
+      0 0 30px -12px color-mix(in srgb, var(--glow-logo-cyan) 30%, transparent);
+  }
 }

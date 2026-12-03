@@ -12,6 +12,23 @@
   border-color: color-mix(in srgb, var(--ui-neon-purple) 60%, transparent);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .item:hover {
+    border-color: color-mix(in srgb, var(--ui-neon-purple) 70%, transparent);
+    box-shadow:
+      var(--glass-highlight),
+      0 12px 30px -18px color-mix(in srgb, var(--glow-ui-purple) 80%, transparent);
+  }
+
+  .item:hover .q {
+    color: var(--text-accent);
+  }
+}
+
+.q {
+  transition: color 0.25s ease;
+}
+
 .q {
   display: flex;
   align-items: center;

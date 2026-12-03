@@ -29,6 +29,17 @@ a {
   text-decoration: none;
 }
 
+/* long unbroken strings (emails, URLs) wrap instead of widening layouts */
+p,
+li,
+dd,
+address,
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
 button {
   font: inherit;
   color: inherit;

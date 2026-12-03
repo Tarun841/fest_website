@@ -46,7 +46,9 @@ function ContactSection() {
           <article className={`card glass ${styles.stack}`}>
             <ContactRow icon="mail" label="Email">
               <a className={styles.link} href={`mailto:${SITE.email}`}>
-                {SITE.email}
+                {/* on narrow screens, wrap cleanly after the @ */}
+                {SITE.email.split('@')[0]}
+                <wbr />@{SITE.email.split('@')[1]}
               </a>
             </ContactRow>
             <ContactRow icon="pin" label="Venue">
@@ -55,12 +57,12 @@ function ContactSection() {
                   <span key={line}>{line}</span>
                 ))}
               </address>
-              <div className="actions" style={{ marginTop: 16 }}>
-                <Button href={SITE.mapUrl} variant="outline">
-                  Open in Google Maps
-                </Button>
-              </div>
             </ContactRow>
+            <div className={styles.cardActions}>
+              <Button href={SITE.mapUrl} variant="outline">
+                Open in Google Maps
+              </Button>
+            </div>
           </article>
         </div>
 

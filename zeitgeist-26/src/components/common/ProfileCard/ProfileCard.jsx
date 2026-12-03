@@ -14,7 +14,7 @@ const initials = (name) => {
 /** Consistent profile card. Uses initials until an approved portrait exists. */
 function ProfileCard({ name, role, photo }) {
   return (
-    <article className={`${styles.card} glass`}>
+    <article className={`${styles.card} hover-card glass`}>
       {photo ? (
         <img className={styles.avatar} src={photo} alt={`Portrait of ${name}`} loading="lazy" />
       ) : (

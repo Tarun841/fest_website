@@ -6,7 +6,7 @@ function QuickFacts({ items }) {
   return (
     <dl className={styles.grid}>
       {items.map(({ label, value }) => (
-        <div key={label} className={`${styles.fact} glass`}>
+        <div key={label} className={`${styles.fact} hover-card glass`}>
           <dt>{label}</dt>
           <dd className={value ? undefined : 'tba'}>{value ?? TBA}</dd>
         </div>

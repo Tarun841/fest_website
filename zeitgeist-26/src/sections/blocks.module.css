@@ -2,7 +2,7 @@
 
 .split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(20px, 3vw, 40px);
   align-items: start;
 }
@@ -156,7 +156,7 @@
 
 @media (max-width: 820px) {
   .split {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .search {
@@ -317,4 +317,64 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-muted);
+}
+
+.contactRow > div {
+  min-width: 0;
+}
+
+/* actions inside a card align with the text column after the icon badge */
+.cardActions {
+  padding-left: 60px;
+}
+
+@media (max-width: 420px) {
+  .cardActions {
+    padding-left: 0;
+  }
+}
+
+/* grid children may shrink below their content's min width */
+.column > *,
+.stack > * {
+  min-width: 0;
+}
+
+.contactRow a {
+  overflow-wrap: break-word;
+}
+
+/* phones: vertical timeline with a continuous line */
+@media (max-width: 640px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .timeline::before {
+    top: 16px;
+    bottom: 16px;
+    left: 15px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, var(--text-accent), var(--ui-neon-purple), transparent);
+  }
+
+  .timeline li {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 6px 0 6px 46px;
+    min-height: 44px;
+  }
+
+  .timeline li::before {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .spotlight {
+    padding: 22px 18px;
+    border-radius: 26px;
+  }
 }
