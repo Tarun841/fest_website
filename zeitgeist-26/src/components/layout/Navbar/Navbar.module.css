@@ -9,6 +9,10 @@
 }
 
 .nav {
+  --glass-tint: #101b2cbb;
+  --glass-tint-strong: #10182af2;
+  --glass-border: #adc9ff33;
+  --nav-underline: #83dfff;
   position: relative;
   display: flex;
   align-items: center;
@@ -140,6 +144,15 @@
 .cta {
   height: 44px;
   font-size: 14px;
+}
+
+.nav .cta {
+  background: #bce9ff;
+  color: #08162b;
+}
+
+.nav .cta:hover {
+  background: #def4ff;
 }
 
 /* ---------- Desktop: reference layout, in design pixels (--s) ---------- */

@@ -1,42 +1,33 @@
 import Logo from '../../components/common/Logo/Logo.jsx'
 import Button from '../../components/common/Button/Button.jsx'
-import SocialLinks from '../../components/common/SocialLinks/SocialLinks.jsx'
 import { REGISTER_HREF } from '../../data/navigation.js'
 import styles from './Hero.module.css'
 
-function Hero() {
+export default function Hero() {
   return (
     <section id="home" className={styles.hero}>
-      {/* Ambient background + 3D ribbon (separate layer so it can move) */}
-      <div className={styles.backdrop} aria-hidden="true">
-        <div className={styles.ribbon} />
-      </div>
-
       <div className={styles.content}>
-        <p className={styles.eyebrow}>
-          Welcome to
-          <span className={styles.eyebrowLine} aria-hidden="true" />
-        </p>
-        <h1 className={styles.title}>ZEITGEIST’26</h1>
+        <p className="chapter-label">Department of CSE · UCEK · JNTUK</p>
+        <h1>ZEITGEIST<span>’26</span></h1>
         <p className={styles.tagline}>A National-Level Technical Carnival</p>
-
         <div className={styles.actions}>
-          <Button href={REGISTER_HREF} className={`${styles.button} ${styles.register}`}>
-            Register Now <span aria-hidden="true">→</span>
-          </Button>
-          <Button href="#events" variant="outline" className={`${styles.button} ${styles.explore}`}>
-            Explore Events
-          </Button>
+          <Button href={REGISTER_HREF}>Registration</Button>
+          <Button href="#events" variant="outline">Explore Events</Button>
         </div>
-
-        <SocialLinks className={styles.socials} />
       </div>
-
-      <div className={styles.logoWrap}>
-        <Logo variant="full" className={styles.logo} />
+      <div className={styles.emblem}>
+        <div className={styles.logoWrap} data-shield-slot aria-hidden="true">
+          <Logo variant="mark" title="" />
+        </div>
+        <button
+          className={styles.shieldHandle}
+          type="button"
+          data-shield-handle
+          aria-label="Spin the Zeitgeist shield"
+          aria-description="Drag sideways to turn the shield, or use the left and right arrow keys."
+        />
       </div>
+      <a className={styles.scroll} href="#about"><span aria-hidden="true" /> Discover the fest</a>
     </section>
   )
 }
-
-export default Hero

@@ -1,257 +1,71 @@
-/*
- * Hero background = two layers extracted from the reference design:
- *   hero-bg.webp           ambient purple/black background
- *   hero-ribbon-*.webp     3D ribbon, AI-upscaled 2x/4x, composited with
- *                          `screen` so it can move on its own (a still frame
- *                          reproduces the reference).
- * Everything else is live HTML/SVG.
- */
-
-/* ---------- Mobile / tablet first ---------- */
-
 .hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 28px;
+  min-height: 100vh;
   min-height: 100svh;
-  padding: 104px 16px 56px;
-  overflow: hidden;
-  background: var(--bg-primary);
-  text-align: center;
-}
-
-.backdrop,
-.ribbon {
-  position: absolute;
-  inset: 0;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: 42% center;
-}
-
-.backdrop {
-  z-index: -1;
-  background-image: url('../../assets/images/hero-bg.webp');
-}
-
-.ribbon {
-  background-image: url('../../assets/images/hero-ribbon-1990.webp');
-  background-image: image-set(
-    url('../../assets/images/hero-ribbon-1990.webp') 1x,
-    url('../../assets/images/hero-ribbon-3980.webp') 2x
-  );
-  mix-blend-mode: screen;
-  transform-origin: 45% 100%;
-  animation: ribbon-flow 9s ease-in-out infinite alternate;
-  will-change: transform, filter;
-}
-
-/* Subtle movement + light pulse. Scale stays >= 1 and is anchored at the
-   bottom edge, so no layer edge is ever revealed. */
-@keyframes ribbon-flow {
-  0% {
-    transform: scale(1);
-    filter: brightness(1) saturate(1);
-  }
-  100% {
-    transform: scale(1.025);
-    filter: brightness(1.1) saturate(1.06);
-  }
-}
-
-/* Mobile only: the ribbon sits behind the text, so darken it for legibility */
-.backdrop::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 85% 45% at 50% 58%,
-    color-mix(in srgb, var(--bg-primary) 62%, transparent),
-    transparent 75%
-  );
-}
-
-.content,
-.logoWrap {
+  width: min(100%, 1440px);
+  margin-inline: auto;
   position: relative;
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
   align-items: center;
+  padding: 115px clamp(24px, 8vw, 125px) 120px;
 }
-
-.eyebrow {
+.content { position: relative; z-index: 1; animation: enter 850ms ease-out both; }
+@keyframes enter {
+  from { opacity: 0; transform: translateY(15px); }
+}
+.content h1 {
+  margin: 18px 0 10px;
+  font: 700 clamp(3rem, 7vw, 7.5rem)/.9 var(--font-display);
+  letter-spacing: -.075em;
+}
+.content h1 span { color: #a3e9ff; }
+.tagline { color: #e1dbef; font-size: clamp(1rem, 2vw, 1.35rem); margin: 24px 0 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.actions a { min-height: 46px; padding: 0 22px; }
+.actions a:first-child { background: #bce9ff; color: #08162b; }
+.actions a:first-child:hover { background: #def4ff; }
+.emblem { display: grid; justify-items: center; position: relative; }
+.logoWrap { width: min(29vw, 390px); aspect-ratio: 770 / 694; }
+.logoWrap svg { width: 100%; height: auto; }
+:global([data-scene-ready]) .logoWrap svg { visibility: hidden; }
+.shieldHandle {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: min(29vw, 390px);
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+:global([data-scene-ready]) .shieldHandle { display: block; }
+.shieldHandle:active { cursor: grabbing; }
+.scroll {
+  position: absolute;
+  left: clamp(24px, 8vw, 125px);
+  bottom: 36px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin: 0;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.45em;
-  text-transform: uppercase;
-  color: var(--text-primary);
+  gap: 13px;
+  min-height: 44px;
+  color: #e9dfff;
+  font-size: .875rem;
 }
-
-.eyebrowLine {
-  width: 48px;
-  height: 1px;
-  background: var(--text-muted);
+.scroll span {
+  width: 9px;
+  height: 9px;
+  border: solid #84efff;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
 }
-
-.title {
-  display: inline-block;
-  margin: 18px 0 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(38px, 12vw, 60px);
-  line-height: 1;
-  letter-spacing: 0.06em;
-  color: var(--text-primary);
-  /* Play has no italic: slant it like the reference */
-  transform: skewX(var(--display-slant));
-  transform-origin: 0 100%;
-  text-shadow:
-    0 0 0.05em color-mix(in srgb, var(--text-primary) 40%, transparent),
-    0 0 0.3em color-mix(in srgb, var(--glow-ui-purple) 65%, transparent);
-}
-
-.tagline {
-  margin: 14px 0 0;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 0.06em;
-  color: var(--text-primary);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 28px;
-}
-
-.button {
-  height: 46px;
-  padding: 0 26px;
-  font-size: 15px;
-}
-
-.socials {
-  --social-size: 18px;
-  --social-chip: 42px;
-  --social-gap: 12px;
-  margin-top: 32px;
-}
-
-.logoWrap {
-  order: -1;
-}
-
-.logo {
-  width: min(64vw, 260px);
-}
-
-/* ---------- Desktop: reference layout, in design pixels (--s) ---------- */
-
-@media (min-width: 900px) {
-  .hero {
-    display: block;
-    height: calc(553 * var(--s));
-    min-height: 0;
-    padding: 0;
-    text-align: left;
-  }
-
-  .backdrop,
-  .ribbon {
-    background-size: 100% 100%;
-    background-position: center;
-  }
-
-  /* desktop always gets the full-resolution ribbon */
-  .ribbon {
-    background-image: url('../../assets/images/hero-ribbon-3980.webp');
-  }
-
-  .backdrop::after {
-    display: none;
-  }
-
-  .content {
-    position: absolute;
-    left: calc(43 * var(--s));
-    top: calc(166 * var(--s));
-    align-items: flex-start;
-  }
-
-  .eyebrow {
-    gap: calc(13 * var(--s));
-    padding-left: calc(5.5 * var(--s));
-    font-size: calc(13 * var(--s));
-    letter-spacing: 0.529em;
-  }
-
-  .eyebrowLine {
-    width: calc(55 * var(--s));
-  }
-
-  .title {
-    margin-top: calc(11 * var(--s));
-    margin-left: calc(-4 * var(--s));
-    font-size: calc(59 * var(--s));
-  }
-
-  .tagline {
-    margin-top: calc(8.5 * var(--s));
-    font-size: calc(15.5 * var(--s));
-    line-height: 1;
-    letter-spacing: 0.092em;
-  }
-
-  .actions {
-    gap: calc(14 * var(--s));
-    margin-top: calc(30 * var(--s));
-  }
-
-  .button {
-    height: calc(33 * var(--s));
-    padding: 0;
-    font-size: calc(12 * var(--s));
-  }
-
-  .register {
-    width: calc(131 * var(--s));
-  }
-
-  .explore {
-    width: calc(123 * var(--s));
-  }
-
-  .socials {
-    /* icon centres stay where the reference has them; chips grow around them */
-    --social-size: calc(13.2 * var(--s));
-    --social-chip: calc(27 * var(--s));
-    --social-gap: calc(3.2 * var(--s));
-    margin-top: calc(49.1 * var(--s));
-    margin-left: calc(-2.5 * var(--s));
-  }
-
-  .logoWrap {
-    position: absolute;
-    /* r1's logo size, shifted 35 design px toward the centre */
-    left: calc(650.9 * var(--s));
-    top: calc(156.8 * var(--s));
-  }
-
-  .logo {
-    width: calc(277 * var(--s));
-  }
+.scroll:hover { color: #a2f3ff; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; align-content: center; gap: 20px; text-align: center; padding: 90px 18px 78px; }
+  .content h1 { font-size: clamp(2.65rem, 12vw, 5rem); }
+  .logoWrap, .shieldHandle { width: min(53vw, 245px); }
+  .actions { justify-content: center; margin-top: 23px; }
+  .scroll { left: 50%; bottom: 24px; transform: translateX(-50%); white-space: nowrap; }
 }

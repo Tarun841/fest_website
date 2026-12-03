@@ -11,6 +11,26 @@ function Navbar() {
     return NAV_LINKS.some((link) => link.id === hash) ? hash : 'home'
   })
 
+  useEffect(() => {
+    const sections = NAV_LINKS.map(({ id }) => document.getElementById(id)).filter(Boolean)
+    const update = () => {
+      const marker = window.innerHeight * 0.42
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
+      let current = sections[0]
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= marker) current = section
+      }
+      setActiveId((atBottom ? sections.at(-1) : current)?.id ?? 'home')
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
   // Close the mobile menu with Escape
   useEffect(() => {
     if (!menuOpen) return
@@ -52,7 +72,7 @@ function Navbar() {
                 <a
                   href={href}
                   className={`${styles.link} ${activeId === id ? styles.active : ''}`}
-                  aria-current={activeId === id ? 'page' : undefined}
+                  aria-current={activeId === id ? 'location' : undefined}
                   onClick={() => selectLink(id)}
                 >
                   {label}
@@ -61,7 +81,7 @@ function Navbar() {
             ))}
           </ul>
           <Button href={REGISTER_HREF} className={styles.cta} onClick={() => setMenuOpen(false)}>
-            Register Now
+            Registration
           </Button>
         </div>
       </nav>
