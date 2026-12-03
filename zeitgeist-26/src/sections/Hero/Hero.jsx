@@ -1,6 +1,6 @@
 import Logo from '../../components/common/Logo/Logo.jsx'
 import Button from '../../components/common/Button/Button.jsx'
-import { REGISTER_HREF } from '../../data/navigation.js'
+import RegisterButton from '../../components/common/RegisterButton.jsx'
 import styles from './Hero.module.css'
 
 export default function Hero() {
@@ -11,8 +11,8 @@ export default function Hero() {
         <h1>ZEITGEIST<span>’26</span></h1>
         <p className={styles.tagline}>A National-Level Technical Carnival</p>
         <div className={styles.actions}>
-          <Button href={REGISTER_HREF}>Registration</Button>
-          <Button href="#events" variant="outline">Explore Events</Button>
+          <RegisterButton>Registration</RegisterButton>
+          <Button to="/#events" variant="outline">Explore Events</Button>
         </div>
       </div>
       <div className={styles.emblem}>

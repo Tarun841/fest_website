@@ -3,7 +3,6 @@ import { SVGLoader } from 'three/addons/loaders/SVGLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { ART_SIZE, MARK_VIEWBOX, SHIELD_PATH } from '../components/common/Logo/logoPaths.js'
 import shading from '../assets/brand/zeitgeist-shading.webp'
-import { createChapterSculpture } from './chapterSculpture.js'
 
 const waveVertex = `
   uniform float time;
@@ -93,10 +92,10 @@ const waveFragment = `
     light += 0.24 * (1.0 - abs(dot(tangent, v)));
 
     float hue = 0.5 + 0.5 * sin(surfaceUV.x * 17.0 - 0.65 * cos(time) + clouds * 4.4 + layer * 2.2);
-    vec3 indigo = vec3(0.035, 0.08, 0.47);
-    vec3 violet = vec3(0.39, 0.045, 0.55);
-    vec3 cyan = vec3(0.045, 0.64, 0.91);
-    vec3 rose = vec3(0.85, 0.13, 0.34);
+    vec3 indigo = vec3(0.035, 0.10, 0.82);
+    vec3 violet = vec3(0.34, 0.025, 0.91);
+    vec3 cyan = vec3(0.025, 0.85, 1.0);
+    vec3 rose = vec3(0.97, 0.07, 0.70);
     vec3 color = mix(indigo, violet, hue);
     color = mix(color, mix(cyan, rose, smoothstep(0.33, 0.87, hue)), wisps * 0.83);
     color += vec3(0.06, 0.10, 0.18) * pow(1.0 - facing, 4.0) * density;
@@ -105,8 +104,8 @@ const waveFragment = `
     float spine = exp(-spineDistance * spineDistance);
     float highlight = spine * (0.13 + wisps * 0.52);
     color = mix(color, mix(vec3(0.21, 0.68, 0.86), vec3(0.74, 0.32, 0.78), composition.z), highlight);
-    float opacity = ends * feather * (density * (0.22 + 0.61 * wisps) + highlight * 0.60) * mix(0.94, 0.53, layer);
-    gl_FragColor = vec4(color * light, opacity);
+    float opacity = ends * feather * (density * (0.30 + 0.68 * wisps) + highlight * 0.60) * mix(0.98, 0.65, layer);
+    gl_FragColor = vec4(color * (0.23 + light), opacity);
     #include <colorspace_fragment>
   }
 `
@@ -202,55 +201,64 @@ export function createFestivalScene(page) {
   scene.add(light)
 
   const { shield, texture, ready } = makeShield(scene)
-  const sculpture = createChapterSculpture()
-  scene.add(sculpture)
   const markSlot = page.querySelector('[data-shield-slot]')
   const shieldHandle = page.querySelector('[data-shield-handle]')
-  const chapters = Array.from(page.querySelectorAll('.chapter'), (section) => ({
-    section, slot: section.querySelector('[data-scene-slot]'),
+  const ambientShield = shield.clone()
+  const ambientMaterials = []
+  ambientShield.traverse((object) => {
+    if (!object.isMesh) return
+    object.material = object.material.clone()
+    object.material.transparent = true
+    object.material.depthWrite = false
+    object.material.opacity = 0
+    ambientMaterials.push(object.material)
+  })
+  ambientShield.visible = false
+  ambientShield.position.set(0, 0, -2.6)
+  scene.add(ambientShield)
+  const chapters = Array.from(page.querySelectorAll('[data-scene-profile]'), (chapter) => ({
+    chapter,
+    profile: Number(chapter.dataset.sceneProfile),
   }))
+  const events = page.querySelector('#events')
   const pointer = new THREE.Vector2()
   const gaze = new THREE.Vector2()
-  const weights = new Float32Array(7)
-  const sculptureColors = [0x86d6ff, 0x69e1ff, 0xc2a0ff, 0xffa3c8, 0x9fe8d7, 0xc2a0ff, 0x9cc4ff]
-    .map((color) => new THREE.Color(color))
-  const targetColor = new THREE.Color()
-  const targetPosition = new THREE.Vector3()
-  const anchor = new THREE.Vector3()
   const mix = THREE.MathUtils.lerp
   let width, height, frame, previous
   let elapsed = 0
   let fitted = false
   let disposed = false
-  let drag
-  let turn = 0
+  const hero = { handle: shieldHandle, turn: 0 }
   const fullTurn = Math.PI * 2
   const interactions = new AbortController()
 
-  function startDrag(event) {
-    if (!event.isPrimary || event.button !== 0) return
-    drag = { id: event.pointerId, x: event.clientX, angle: turn, width: shieldHandle.clientWidth }
-    shieldHandle.setPointerCapture(event.pointerId)
-  }
-
-  function moveDrag(event) {
-    if (drag?.id !== event.pointerId) return
-    turn = drag.angle + (event.clientX - drag.x) / Math.max(drag.width * 0.8, 1) * fullTurn
-  }
-
-  function endDrag(event) {
-    if (drag?.id === event.pointerId) drag = undefined
-  }
-
-  function turnWithKey(event) {
-    const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
-    if (!direction) return
-    event.preventDefault()
-    turn += direction * Math.PI / 6
-  }
-
-  function spin(event) {
-    if (event.detail === 0) turn += fullTurn
+  function attachRotation(control) {
+    const { handle } = control
+    const options = { signal: interactions.signal }
+    handle.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.button !== 0) return
+      control.drag = { id: event.pointerId, x: event.clientX, angle: control.turn, width: handle.clientWidth }
+      handle.setPointerCapture(event.pointerId)
+    }, options)
+    handle.addEventListener('pointermove', (event) => {
+      const { drag } = control
+      if (drag?.id !== event.pointerId) return
+      control.turn = drag.angle + (event.clientX - drag.x) / Math.max(drag.width * 0.8, 1) * fullTurn
+    }, options)
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      handle.addEventListener(type, (event) => {
+        if (control.drag?.id === event.pointerId) control.drag = undefined
+      }, options)
+    }
+    handle.addEventListener('keydown', (event) => {
+      const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
+      if (!direction) return
+      event.preventDefault()
+      control.turn += direction * Math.PI / 6
+    }, options)
+    handle.addEventListener('click', (event) => {
+      if (event.detail === 0) control.turn += fullTurn
+    }, options)
   }
 
   function resize() {
@@ -290,53 +298,39 @@ export function createFestivalScene(page) {
     gaze.lerp(pointer, ease)
     shield.position.set(x + gaze.x * 0.12, y + gaze.y * 0.10, 0)
     shield.scale.setScalar(rect.width / width * worldWidth)
-    const yaw = turn + (drag ? 0 : gaze.x * 0.43)
-    shield.rotation.y = mix(shield.rotation.y, yaw, drag ? Math.max(ease, 0.48) : ease)
+    const yaw = hero.turn + (hero.drag ? 0 : gaze.x * 0.43)
+    shield.rotation.y = mix(shield.rotation.y, yaw, hero.drag ? Math.max(ease, 0.48) : ease)
     shield.rotation.x += (-gaze.y * 0.29 + Math.sin(elapsed * 0.75) * 0.035 - shield.rotation.x) * ease
     shield.rotation.z = -gaze.x * 0.072
     light.position.set(shield.visible ? -4 + gaze.x * 4 : -4, shield.visible ? 5 + gaze.y * 2 : 5, 8)
 
-    weights.fill(0)
-    weights[0] = 1
-    targetPosition.set(x, y, 0)
-    let sculptureSize = 1
-    let chapterOpacity = 0
+    let waveCenter = x
     let bend = 0.7
     let tint = 0.28
-    const track = Number(chapters[1].section.dataset.track)
-    const chapterForms = [0, track + 1, 4, 5, 6]
-    for (const [index, { slot }] of chapters.entries()) {
-      const bounds = slot.getBoundingClientRect()
-      const centerY = bounds.top + bounds.height / 2
-      const visibility = 1 - THREE.MathUtils.smoothstep(Math.abs(centerY - height / 2), height * 0.10, height * 0.65)
-      if (visibility <= 0) continue
-      anchor.set(((bounds.left + bounds.width / 2) / width - 0.5) * worldWidth, (0.5 - centerY / height) * worldHeight, 0)
-      targetPosition.lerp(anchor, visibility)
-      sculptureSize = mix(sculptureSize, Math.min(bounds.width / width * worldWidth, bounds.height / height * worldHeight) / 3.1, visibility)
-      chapterOpacity = Math.max(chapterOpacity, visibility)
-      for (let i = 0; i < weights.length; i++) weights[i] *= 1 - visibility
-      weights[chapterForms[index]] += visibility
-      bend = mix(bend, index === 1 ? [1.2, 2.4, 1.75][track] : 1.65 + index * 0.16, visibility)
-      tint = mix(tint, index === 1 ? [0.15, 0.92, 0.67][track] : index / 5, visibility)
+    let visibleContent = 0
+    const category = events.dataset.category
+    const track = { all: 1, event: 1, contest: 2, special: 3 }[category] ?? 1
+    for (const { chapter, profile } of chapters) {
+      const section = chapter.getBoundingClientRect()
+      if (section.height <= 0 || section.bottom <= 0 || section.top >= height) continue
+      const visibleHeight = Math.min(section.bottom, height) - Math.max(section.top, 0)
+      const visibility = THREE.MathUtils.smoothstep(visibleHeight, 0, Math.min(height * 0.55, section.height))
+      const sway = Math.sin(profile * 1.8) * worldWidth * (mobile ? 0.055 : 0.10)
+      waveCenter = mix(waveCenter, sway, visibility)
+      const shape = profile === 1 ? track : profile
+      visibleContent += visibleHeight
+      bend = mix(bend, 1.2 + shape * 0.18, visibility)
+      tint = mix(tint, shape / 6, visibility)
     }
-
-    sculpture.visible = chapterOpacity > 0.015
-    sculpture.position.lerp(targetPosition, ease)
-    sculpture.scale.setScalar(mix(sculpture.scale.x, sculptureSize, ease))
-    sculpture.material.opacity = mix(sculpture.material.opacity, chapterOpacity, ease)
-    sculpture.rotation.set(0.38 + Math.sin(elapsed * 0.31) * 0.22, Math.sin(elapsed * 0.43) * 0.46, elapsed * 0.14)
-    targetColor.setRGB(0, 0, 0)
-    for (let i = 0; i < weights.length; i++) {
-      const color = sculptureColors[i]
-      targetColor.r += color.r * weights[i]
-      targetColor.g += color.g * weights[i]
-      targetColor.b += color.b * weights[i]
-      if (i > 0) sculpture.morphTargetInfluences[i - 1] = mix(sculpture.morphTargetInfluences[i - 1], weights[i], ease)
-    }
-    sculpture.material.color.lerp(targetColor, ease)
+    const ambientVisibility = THREE.MathUtils.smoothstep(visibleContent, 0, height * 0.38)
+    const opacity = mix(ambientMaterials[0].opacity, ambientVisibility * 0.26, ease)
+    ambientMaterials.forEach((material) => { material.opacity = opacity })
+    ambientShield.visible = opacity > 0.012
+    ambientShield.scale.setScalar(Math.min(worldWidth * 0.88, worldHeight * 0.63))
+    ambientShield.rotation.set(Math.sin(elapsed * 0.32) * 0.07, Math.sin(elapsed * 0.48) * 0.22, 0)
 
     composition.value.set(
-      mix(composition.value.x, targetPosition.x * 1.23, ease),
+      mix(composition.value.x, waveCenter * 1.23, ease),
       mix(composition.value.y, bend, ease),
       mix(composition.value.z, tint, ease),
     )
@@ -364,10 +358,12 @@ export function createFestivalScene(page) {
     renderer.domElement.removeEventListener('webglcontextlost', dispose)
     renderer.domElement.remove()
     delete page.dataset.sceneReady
-    scene.traverse((object) => {
-      object.geometry?.dispose()
-      object.material?.dispose()
+    const resources = new Set()
+    scene.traverse(({ geometry, material }) => {
+      if (geometry) resources.add(geometry)
+      if (material) resources.add(material)
     })
+    resources.forEach((resource) => resource.dispose())
     texture.dispose()
     environment.dispose()
     renderer.dispose()
@@ -377,14 +373,7 @@ export function createFestivalScene(page) {
     if (disposed) return
     host.append(renderer.domElement)
     resize()
-    const options = { signal: interactions.signal }
-    shieldHandle.addEventListener('pointerdown', startDrag, options)
-    shieldHandle.addEventListener('pointermove', moveDrag, options)
-    shieldHandle.addEventListener('pointerup', endDrag, options)
-    shieldHandle.addEventListener('pointercancel', endDrag, options)
-    shieldHandle.addEventListener('lostpointercapture', endDrag, options)
-    shieldHandle.addEventListener('keydown', turnWithKey, options)
-    shieldHandle.addEventListener('click', spin, options)
+    attachRotation(hero)
     window.addEventListener('resize', resize)
     window.addEventListener('pointermove', move, { passive: true })
     document.documentElement.addEventListener('pointerleave', reset)

@@ -1,0 +1,85 @@
+.card {
+  --event-accent: #72edff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(14px, 1.8vw, 20px);
+  border-radius: 17px;
+  overflow: hidden;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.contest { --event-accent: #ff9df2; }
+.special { --event-accent: #c1a4ff; }
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(240px circle at var(--mx, 0) var(--my, 0),
+    color-mix(in srgb, var(--event-accent) 17%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--event-accent) 38%, transparent);
+  color: var(--event-accent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--event-accent) 24%, transparent), #10082090);
+  box-shadow: inset 0 1px #ffffff25, 0 0 20px color-mix(in srgb, var(--event-accent) 12%, transparent);
+}
+.category {
+  margin: 0 0 4px;
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--event-accent);
+}
+.title {
+  margin: 0;
+  color: var(--text-primary);
+  font: 700 clamp(1rem, 1.7vw, 1.3rem)/1.16 var(--font-display);
+}
+.desc {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 9px;
+  border-top: 1px solid color-mix(in srgb, var(--event-accent) 20%, transparent);
+  color: var(--event-accent);
+  font-size: .84rem;
+  font-weight: 600;
+}
+.cover { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.arrow { transition: transform .2s ease; }
+.card:focus-within { outline: 2px solid var(--event-accent); outline-offset: 2px; }
+.card:focus-within .arrow { transform: translateX(3px); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--event-accent) 56%, transparent);
+    box-shadow: var(--glass-highlight), 0 14px 35px -20px var(--event-accent);
+  }
+  .card:hover .spotlight { opacity: 1; }
+  .card:hover .arrow { transform: translateX(3px); }
+}

@@ -63,8 +63,9 @@
     color-mix(in srgb, var(--text-primary) 2%, transparent)
   );
   --glass-tint: color-mix(in srgb, var(--bg-ambient) 24%, transparent);
-  /* near-opaque: nested panels can't blur (a parent backdrop-filter blocks it) */
-  --glass-tint-strong: color-mix(in srgb, var(--surface-dark) 94%, transparent);
+  /* solid base for panels over busy content (mobile menu, dropdowns): any
+     translucency lets page text ghost through the glass sheen */
+  --glass-tint-strong: var(--surface-dark);
   --glass-border: color-mix(in srgb, var(--border) 90%, transparent);
   --glass-rim: linear-gradient(
     135deg,

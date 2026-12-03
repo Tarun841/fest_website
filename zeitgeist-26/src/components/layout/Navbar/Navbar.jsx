@@ -1,89 +1,217 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import Logo from '../../common/Logo/Logo.jsx'
-import Button from '../../common/Button/Button.jsx'
-import { NAV_LINKS, REGISTER_HREF } from '../../../data/navigation.js'
+import RegisterButton from '../../common/RegisterButton.jsx'
+import { MORE_LINKS, NAV_LINKS, SECTION_IDS } from '../../../data/navigation.js'
+import { useActiveSection } from '../../../hooks/useActiveSection.js'
 import styles from './Navbar.module.css'
+
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeId, setActiveId] = useState(() => {
-    const hash = window.location.hash.slice(1)
-    return NAV_LINKS.some((link) => link.id === hash) ? hash : 'home'
-  })
+  const [moreOpen, setMoreOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const moreRef = useRef(null)
+  const linksRef = useRef(null)
+  const previewRef = useRef(null)
+  const toggleRef = useRef(null)
+  const { pathname, hash } = useLocation()
+  const onHome = pathname === '/'
+  const spied = useActiveSection(SECTION_IDS, onHome)
+  // on the home page: the section in view; on event pages: "events"
+  const activeId = onHome ? spied ?? 'home' : pathname.startsWith('/events') ? 'events' : null
+  const moreActive = MORE_LINKS.some((l) => l.id === activeId)
 
-  useEffect(() => {
-    const sections = NAV_LINKS.map(({ id }) => document.getElementById(id)).filter(Boolean)
-    const update = () => {
-      const marker = window.innerHeight * 0.42
-      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
-      let current = sections[0]
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top <= marker) current = section
-      }
-      setActiveId((atBottom ? sections.at(-1) : current)?.id ?? 'home')
+  function moveIndicator(link) {
+    const list = linksRef.current
+    if (!list) return
+    list.style.setProperty('--indicator-opacity', link?.offsetWidth ? '1' : '0')
+    if (!link?.offsetWidth) return
+    const bounds = link.getBoundingClientRect()
+    list.style.setProperty('--indicator-x', `${bounds.left - list.getBoundingClientRect().left}px`)
+    list.style.setProperty('--indicator-width', `${bounds.width}px`)
+  }
+
+  function refreshIndicator() {
+    moveIndicator(previewRef.current ?? linksRef.current?.querySelector(`.${styles.active}`))
+  }
+
+  function previewIndicator(event) {
+    previewRef.current = event.currentTarget
+    refreshIndicator()
+  }
+
+  function restoreIndicator() {
+    previewRef.current = null
+    refreshIndicator()
+  }
+
+  useLayoutEffect(() => {
+    refreshIndicator()
+    const observer = new ResizeObserver(refreshIndicator)
+    observer.observe(linksRef.current)
+    for (const item of linksRef.current.children) observer.observe(item)
+    return () => observer.disconnect()
+  }, [activeId])
+
+  // Clicking the section you are already on (same hash) still scrolls to it
+  const goTo = (id) => {
+    setMenuOpen(false)
+    setMoreOpen(false)
+    if (onHome && hash === `#${id}`) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' })
     }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+  }
+
+  // Close menus on navigation
+  const [lastLocation, setLastLocation] = useState(pathname + hash)
+  if (lastLocation !== pathname + hash) {
+    setLastLocation(pathname + hash)
+    setMenuOpen(false)
+    setMoreOpen(false)
+  }
+
+  // Over the hero the navbar is pure glass; once content scrolls beneath it,
+  // it turns more solid so text underneath never competes with the links.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Lock page scroll behind the open mobile menu
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const root = document.documentElement
+    const previous = root.style.overflow
+    const desktop = window.matchMedia('(min-width: 1100px)')
+    const onResize = () => { if (desktop.matches) setMenuOpen(false) }
+    root.style.overflow = 'hidden'
+    desktop.addEventListener('change', onResize)
     return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      root.style.overflow = previous
+      desktop.removeEventListener('change', onResize)
+    }
+  }, [menuOpen])
+
+  // Close the dropdown when keyboard focus moves outside it
+  const onMoreBlur = (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) setMoreOpen(false)
+  }
+
+  // Escape closes; clicking outside closes the More dropdown
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        const toggle = toggleRef.current
+        const more = moreRef.current?.querySelector('button')
+        if (toggle?.getAttribute('aria-expanded') === 'true') toggle.focus()
+        if (more?.getAttribute('aria-expanded') === 'true') more.focus()
+        setMenuOpen(false)
+        setMoreOpen(false)
+      }
+    }
+    const onClick = (e) => {
+      if (moreRef.current && !moreRef.current.contains(e.target)) setMoreOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onClick)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onClick)
     }
   }, [])
 
-  // Close the mobile menu with Escape
-  useEffect(() => {
-    if (!menuOpen) return
-    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false)
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [menuOpen])
-
-  const selectLink = (id) => {
-    setActiveId(id)
-    setMenuOpen(false)
-  }
-
   return (
     <header className={styles.header}>
-      <nav className={`${styles.nav} glass`} aria-label="Main">
-        <a href="#home" className={styles.brand} onClick={() => selectLink('home')}>
+      <nav className={`${styles.nav} glass ${scrolled ? styles.scrolled : ''}`} aria-label="Main">
+        <div className={`${styles.navGroup} glass`}>
+        <Link
+          to="/#home"
+          replace={onHome}
+          className={styles.brand}
+          aria-label="ZEITGEIST’26 home"
+          onClick={() => goTo('home')}
+        >
           <Logo variant="mark" className={styles.brandMark} title="" />
           <span className={styles.brandName}>ZEITGEIST’26</span>
-        </a>
+        </Link>
 
-        <button
-          type="button"
-          className={`${styles.toggle} ${menuOpen ? styles.toggleOpen : ''}`}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          aria-controls="main-menu"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <div className={styles.mobileActions}>
+          <RegisterButton className={styles.mobileCta}>Register</RegisterButton>
+          <button
+            ref={toggleRef}
+            type="button"
+            className={`${styles.toggle} ${menuOpen ? styles.toggleOpen : ''}`}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="main-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
 
         <div id="main-menu" className={`${styles.menu} ${menuOpen ? styles.menuOpen : ''}`}>
-          <ul className={styles.links}>
-            {NAV_LINKS.map(({ id, label, href }) => (
+          <ul ref={linksRef} className={styles.links} onPointerLeave={restoreIndicator}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) restoreIndicator()
+            }}>
+            {NAV_LINKS.map(({ label, id, to }) => (
               <li key={id} className={styles.item}>
-                <a
-                  href={href}
+                <Link
+                  to={to}
+                  replace={onHome}
                   className={`${styles.link} ${activeId === id ? styles.active : ''}`}
                   aria-current={activeId === id ? 'location' : undefined}
-                  onClick={() => selectLink(id)}
+                  onPointerEnter={previewIndicator}
+                  onFocus={previewIndicator}
+                  onClick={() => goTo(id)}
                 >
                   {label}
-                </a>
+                </Link>
               </li>
             ))}
+
+            {/* desktop: dropdown · mobile: listed inline */}
+            <li className={`${styles.item} ${styles.moreItem}`} ref={moreRef} onBlur={onMoreBlur}>
+              <button
+                type="button"
+                className={`${styles.link} ${styles.moreButton} ${moreActive ? styles.active : ''}`}
+                aria-expanded={moreOpen}
+                aria-controls="more-menu"
+                onPointerEnter={previewIndicator}
+                onFocus={previewIndicator}
+                onClick={() => setMoreOpen((open) => !open)}
+              >
+                More
+                <svg className={styles.caret} viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
+              </button>
+              <ul id="more-menu" className={`${styles.more} ${moreOpen ? styles.moreOpen : ''}`}>
+                {MORE_LINKS.map(({ label, id, to }) => (
+                  <li key={id}>
+                    <Link
+                      to={to}
+                      replace={onHome}
+                      className={`${styles.moreLink} ${activeId === id ? styles.moreLinkActive : ''}`}
+                      aria-current={activeId === id ? 'location' : undefined}
+                      onClick={() => goTo(id)}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
           </ul>
-          <Button href={REGISTER_HREF} className={styles.cta} onClick={() => setMenuOpen(false)}>
-            Registration
-          </Button>
         </div>
+        </div>
+        <RegisterButton className={styles.cta} />
       </nav>
     </header>
   )

@@ -1,0 +1,38 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-radius: 20px;
+  padding: 20px 22px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--ribbon-blue) 70%, transparent), transparent 65%),
+    var(--ui-deep-purple);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--text-accent) 45%, transparent);
+}
+
+.name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.role {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}

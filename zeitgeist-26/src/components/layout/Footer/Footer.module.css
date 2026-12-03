@@ -1,0 +1,131 @@
+.footer {
+  position: relative;
+  padding: clamp(40px, 5vw, 64px) 0 28px;
+  /* fades in from the site atmosphere instead of a hard slab */
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--surface-dark) 70%, transparent) 40%,
+    var(--surface-dark)
+  );
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mark {
+  width: 40px;
+}
+
+.brandName {
+  font-family: var(--font-brand);
+  font-size: 18px;
+  letter-spacing: -0.06em;
+  color: var(--text-primary);
+}
+
+.about {
+  margin: 16px 0 22px;
+  max-width: 36ch;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.cta {
+  height: 42px;
+  padding: 0 22px;
+  font-size: 14px;
+}
+
+.colTitle {
+  margin: 4px 0 16px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.links {
+  display: grid;
+  gap: 11px;
+}
+
+.links a,
+.bottom a {
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.links a:hover,
+.bottom a:hover,
+.email:hover {
+  color: var(--text-primary);
+}
+
+.email {
+  font-weight: 500;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+
+.address {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.socials {
+  margin-top: 18px;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 22px;
+  border-top: 1px solid var(--glass-border);
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.bottom p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+}
+
+/* phones: link lists side by side; brand and contact span the full width */
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+  }
+
+  .grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}

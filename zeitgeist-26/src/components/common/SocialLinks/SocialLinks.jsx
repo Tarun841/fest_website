@@ -17,6 +17,8 @@ const ICONS = {
 }
 
 function SocialLinks({ className = '' }) {
+  // Hidden until official profile URLs are added (no placeholder links)
+  if (SOCIAL_LINKS.length === 0) return null
   return (
     <ul className={`${styles.list} ${className}`}>
       {SOCIAL_LINKS.map(({ id, label, href }) => (

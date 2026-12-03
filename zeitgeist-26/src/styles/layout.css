@@ -1,0 +1,297 @@
+/*
+ * Shared page layout utilities (used by every page for consistency).
+ * Grid follows the brief: 3 columns desktop, 2 tablet, 1 mobile.
+ */
+
+.container {
+  width: min(1180px, 100% - 40px);
+  margin-inline: auto;
+}
+
+/*
+ * One continuous atmosphere behind the whole site (same palette as the hero),
+ * so sections flow into each other instead of sitting on flat black.
+ */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--bg-primary);
+  pointer-events: none;
+}
+
+.atmosphere::before,
+.atmosphere::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse 38% 32% at 12% 22%, color-mix(in srgb, var(--bg-ambient) 75%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 28% at 88% 30%, color-mix(in srgb, var(--ui-deep-purple) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 34% 30% at 75% 85%, color-mix(in srgb, var(--bg-ambient) 60%, transparent), transparent 70%),
+    radial-gradient(ellipse 26% 24% at 25% 80%, color-mix(in srgb, var(--ribbon-blue) 12%, transparent), transparent 70%);
+  animation: drift 38s ease-in-out infinite alternate;
+}
+
+.atmosphere::after {
+  background:
+    radial-gradient(ellipse 24% 22% at 60% 15%, color-mix(in srgb, var(--ribbon-magenta) 12%, transparent), transparent 70%),
+    radial-gradient(ellipse 28% 26% at 40% 60%, color-mix(in srgb, var(--bg-ambient) 40%, transparent), transparent 70%);
+  animation-duration: 52s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.06);
+  }
+}
+
+.section {
+  position: relative;
+  /* compact rhythm: ~56px between sections on phones, ~110px on desktop */
+  padding-block: clamp(28px, 3.8vw, 56px);
+}
+
+.section--tight {
+  padding-block: clamp(20px, 3vw, 40px);
+}
+
+/* Faint fragment of the hero ribbon, echoed behind sections */
+.ribbon-echo {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  width: min(62vw, 820px);
+  aspect-ratio: 1.15;
+  transform: translateY(-50%);
+  background: url('../assets/images/hero-ribbon-1990.webp') no-repeat;
+  background-size: 230% auto;
+  background-position: 38% 42%;
+  mix-blend-mode: screen;
+  opacity: 0.32;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 35%, transparent 72%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 35%, transparent 72%);
+}
+
+.ribbon-echo--left {
+  left: -14vw;
+  transform: translateY(-50%) scaleX(-1) rotate(-8deg);
+}
+
+.ribbon-echo--right {
+  right: -14vw;
+  transform: translateY(-50%) rotate(12deg);
+}
+
+.grid-3 {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-2 {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Typography helpers */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.eyebrow::after {
+  content: '';
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.heading--sm {
+  font-size: clamp(22px, 2.4vw, 28px);
+}
+
+.lead {
+  margin: 16px 0 0;
+  max-width: 64ch;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.tba {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Glass card used for content blocks */
+.card {
+  border-radius: 20px;
+  padding: clamp(20px, 2.4vw, 28px);
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.card p {
+  margin: 0;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* a sub-heading that follows content inside a card gets breathing room */
+.card > * + h3 {
+  margin-top: 24px;
+}
+
+/* Bulleted list with accent markers */
+.list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  position: relative;
+  padding-left: 22px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--text-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--glow-logo-cyan) 70%, transparent);
+  transform: rotate(45deg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.note {
+  margin: 20px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Anchor targets clear the fixed navbar. Sections already have top padding,
+   so their heading lands just below the navbar. */
+[id] {
+  scroll-margin-top: 96px;
+}
+
+section[id] {
+  scroll-margin-top: 24px;
+}
+
+/* Entrance reveal (enabled by useReveal; content is visible without it) */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmosphere::before,
+  .atmosphere::after {
+    animation: none;
+  }
+}
+
+/* ribbon echoes extend past the edges: clip them without creating a scroller */
+#main {
+  overflow-x: clip;
+}
+
+/*
+ * Hover for informational glass cards (about, team, sponsors, contact, facts):
+ * a gentle lift and brighter edge. Event cards (links) get a stronger effect
+ * in EventCard.module.css. Pointer devices only, so touch never sticks.
+ */
+.card,
+.hover-card {
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card.glass:hover,
+  .hover-card.glass:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--ui-neon-purple) 65%, transparent);
+    box-shadow:
+      var(--glass-highlight),
+      0 18px 40px -20px color-mix(in srgb, var(--glow-ui-purple) 75%, transparent),
+      0 0 30px -12px color-mix(in srgb, var(--glow-logo-cyan) 30%, transparent);
+  }
+}

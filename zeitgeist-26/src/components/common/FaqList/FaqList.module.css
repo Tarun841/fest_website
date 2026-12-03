@@ -1,0 +1,82 @@
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.item {
+  border-radius: 16px;
+  transition: border-color 0.25s ease;
+}
+
+.item[open] {
+  border-color: color-mix(in srgb, var(--ui-neon-purple) 60%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .item:hover {
+    border-color: color-mix(in srgb, var(--ui-neon-purple) 70%, transparent);
+    box-shadow:
+      var(--glass-highlight),
+      0 12px 30px -18px color-mix(in srgb, var(--glow-ui-purple) 80%, transparent);
+  }
+
+  .item:hover .q {
+    color: var(--text-accent);
+  }
+}
+
+.q {
+  transition: color 0.25s ease;
+}
+
+.q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.q::-webkit-details-marker {
+  display: none;
+}
+
+.icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.icon::before,
+.icon::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text-accent);
+  transition: transform 0.25s ease;
+}
+
+.icon::after {
+  transform: rotate(90deg);
+}
+
+.item[open] .icon::after {
+  transform: rotate(0deg);
+}
+
+.a {
+  margin: 0;
+  padding: 0 22px 20px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
