@@ -17,6 +17,17 @@
   padding: 0 8px 0 16px;
   /* surface comes from the shared .glass utility (styles/glass.css) */
   border-radius: 999px;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* scrolled: same glass, denser tint so content beneath can't show through */
+.scrolled {
+  background: var(--glass-fill), var(--surface-dark);
+  box-shadow:
+    var(--glass-highlight),
+    0 10px 30px -10px color-mix(in srgb, var(--bg-primary) 95%, transparent);
 }
 
 .brand {
@@ -38,6 +49,18 @@
   letter-spacing: -0.09em;
   color: var(--text-primary);
   white-space: nowrap;
+}
+
+.mobileActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mobileCta {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13.5px;
 }
 
 .toggle {
@@ -85,27 +108,30 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  max-height: calc(100svh - 110px);
+  overflow-y: auto;
   padding: 14px;
-  /* strong glass panel: same recipe, more opacity for legibility */
+  /* strong glass panel: same recipe, near-opaque for legibility. No
+     backdrop-filter here: nested inside the navbar's blur it can't sample the
+     page and Chromium composites it see-through. */
   border: 1px solid var(--glass-border);
   border-radius: 24px;
   background: var(--glass-fill), var(--glass-tint-strong);
   box-shadow: var(--glass-highlight), var(--glass-shadow);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-8px);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease,
-    visibility 0.2s;
+  /* shown only on interaction: no transition that could replay on resize */
+  display: none;
 }
 
 .menuOpen {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
+  display: flex;
+  animation: menu-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 
 .links {
@@ -118,12 +144,16 @@
   position: relative;
   display: flex;
   align-items: center;
+  width: 100%;
   padding: 12px 14px;
+  border: 0;
   border-radius: 12px;
+  background: none;
   font-size: 14px;
   font-weight: 500;
   line-height: 1;
   color: var(--text-secondary);
+  cursor: pointer;
   transition: color 0.2s ease;
 }
 
@@ -135,6 +165,46 @@
 .active {
   color: var(--nav-active-text);
   background: color-mix(in srgb, var(--nav-underline) 14%, transparent);
+}
+
+/* mobile: "More" items are listed inline, the toggle button is hidden */
+.moreButton {
+  display: none;
+}
+
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.moreLink {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.moreLink:hover {
+  color: var(--text-primary);
+  background: var(--glass-hover);
+}
+
+.moreLinkActive {
+  color: var(--nav-active-text);
+  background: color-mix(in srgb, var(--nav-underline) 14%, transparent);
+}
+
+.caret {
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.3em;
+  transition: transform 0.2s ease;
 }
 
 .cta {
@@ -171,7 +241,7 @@
     letter-spacing: -0.06em;
   }
 
-  .toggle {
+  .mobileActions {
     display: none;
   }
 
@@ -180,23 +250,22 @@
     flex-direction: row;
     align-items: center;
     align-self: stretch;
-    gap: calc(33 * var(--s));
+    gap: calc(26 * var(--s));
+    max-height: none;
+    overflow: visible;
     padding: 0;
     border: 0;
     border-radius: 0;
+    display: flex;
     background: none;
     box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
+    animation: none;
   }
 
   .links {
     flex-direction: row;
     align-self: stretch;
-    gap: calc(22 * var(--s));
+    gap: calc(12 * var(--s));
   }
 
   .item {
@@ -204,6 +273,7 @@
   }
 
   .link {
+    width: auto;
     padding: 0 calc(8 * var(--s));
     border-radius: 0;
     font-size: calc(10.2 * var(--s));
@@ -247,9 +317,48 @@
     box-shadow: 0 0 calc(8 * var(--s)) var(--nav-underline);
   }
 
+  /* More dropdown */
+  .moreItem {
+    position: relative;
+  }
+
+  .moreButton {
+    display: flex;
+  }
+
+  .moreButton[aria-expanded='true'] .caret {
+    transform: rotate(180deg);
+  }
+
+  .more {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: calc(-40 * var(--s));
+    min-width: 210px;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    background: var(--glass-fill), var(--glass-tint-strong);
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+    display: none;
+  }
+
+  .moreOpen {
+    display: block;
+    animation: menu-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .moreLink {
+    padding: 11px 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
   .cta {
     width: calc(109 * var(--s));
     height: calc(28 * var(--s));
+    padding: 0;
     font-size: calc(10.6 * var(--s));
   }
 }

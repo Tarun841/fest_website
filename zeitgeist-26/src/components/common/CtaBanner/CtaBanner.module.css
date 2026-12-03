@@ -1,0 +1,25 @@
+.banner {
+  overflow: hidden;
+  border-radius: 28px;
+  padding: clamp(28px, 4vw, 48px);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 90% at 0% 0%, color-mix(in srgb, var(--ui-deep-purple) 35%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 80% at 100% 100%, color-mix(in srgb, var(--ribbon-cyan) 16%, transparent), transparent 70%);
+}
+
+.title {
+  max-width: 28ch;
+}
+
+.text {
+  margin: 12px 0 0;
+  max-width: 62ch;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}

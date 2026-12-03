@@ -3,6 +3,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.4em;
+  /* default size; hero / navbar override with design-scaled sizes */
+  height: 46px;
+  padding: 0 26px;
+  font-size: 15px;
   border-radius: 999px;
   font-family: var(--font-body);
   font-weight: 500;

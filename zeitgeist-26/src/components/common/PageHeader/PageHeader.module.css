@@ -1,0 +1,48 @@
+.header {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(140px, 16vw, 190px) 0 clamp(56px, 7vw, 84px);
+  isolation: isolate;
+}
+
+/* ambient purple / cyan light, echoing the home hero */
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 55% 70% at 15% 0%, color-mix(in srgb, var(--bg-ambient) 85%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 55% at 95% 20%, color-mix(in srgb, var(--ui-deep-purple) 30%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 40% at 70% 100%, color-mix(in srgb, var(--ribbon-blue) 18%, transparent), transparent 70%);
+}
+
+.glow::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ui-neon-purple) 50%, transparent), transparent);
+}
+
+.inner {
+  position: relative;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 6.2vw, 76px);
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  transform: skewX(var(--display-slant));
+  transform-origin: 0 100%;
+  text-shadow: 0 0 0.3em color-mix(in srgb, var(--glow-ui-purple) 55%, transparent);
+}
+
+.lead {
+  margin-top: 20px;
+}

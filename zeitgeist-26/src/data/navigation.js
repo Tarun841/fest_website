@@ -1,10 +1,19 @@
+// One-page site: links scroll to sections on the home page.
+// `id` is the section's element id (used for scroll-spy highlighting).
 export const NAV_LINKS = [
-  { id: 'home', label: 'Home', href: '#home' },
-  { id: 'about', label: 'About', href: '#about' },
-  { id: 'events', label: 'Events', href: '#events' },
-  { id: 'workshops', label: 'Workshops', href: '#workshops' },
-  { id: 'gallery', label: 'Gallery', href: '#gallery' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
+  { label: 'Home', id: 'home', to: '/#home' },
+  { label: 'About', id: 'about', to: '/#about' },
+  { label: 'Events', id: 'events', to: '/#events' },
+  { label: 'Hackathon', id: 'hackathon', to: '/#hackathon' },
+  { label: 'Schedule', id: 'schedule', to: '/#schedule' },
+  { label: 'Gallery', id: 'gallery', to: '/#gallery' },
 ]
 
-export const REGISTER_HREF = '#register'
+export const MORE_LINKS = [
+  { label: 'Cultivo', id: 'cultivo', to: '/#cultivo' },
+  { label: 'Team', id: 'team', to: '/#team' },
+  { label: 'Sponsors', id: 'sponsors', to: '/#sponsors' },
+  { label: 'Contact & FAQs', id: 'contact', to: '/#contact' },
+]
+
+export const SECTION_IDS = [...NAV_LINKS, ...MORE_LINKS].map((l) => l.id)
