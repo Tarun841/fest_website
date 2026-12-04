@@ -16,7 +16,7 @@ export const SITE = {
 
   // Confirmed facts only
   dates: null, // e.g. 'March 12–13, 2026' once approved
-  startDateISO: null, // enables the countdown, e.g. '2026-03-12T09:00:00+05:30'
+  startDateISO: '2026-12-23T00:00:00+05:30', // enables the countdown in the hero
   venue: 'UCEK, JNTUK Kakinada',
 
   // Registration: an approved external URL (no in-house portal in Part A).

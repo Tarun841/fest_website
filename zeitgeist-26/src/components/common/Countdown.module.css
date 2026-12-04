@@ -1,0 +1,105 @@
+/*
+ * Countdown strip, modelled on the reference timer video: big spaced digits,
+ * colon separators, tiny uppercase labels; a changed digit drops in from above.
+ */
+/* overlays the top of the hero, just below the fixed navbar */
+.dock {
+  position: absolute;
+  z-index: 2;
+  top: 74px;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.strip {
+  --scroll: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  /* scroll-linked: lift, tighten and fade as the hero scrolls away */
+  transform:
+    translateY(calc(var(--scroll) * -28px))
+    scale(calc(1 - var(--scroll) * 0.1));
+  opacity: calc(1 - var(--scroll) * 1.15);
+  filter: blur(calc(var(--scroll) * 6px));
+  will-change: transform, opacity, filter;
+}
+
+.unitWrap {
+  display: flex;
+  align-items: flex-start;
+  animation: unit-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 80ms + 150ms);
+}
+
+.unit {
+  display: grid;
+  justify-items: center;
+  /* units drift apart slightly as the strip scrolls away */
+  margin-inline: calc(var(--scroll) * 6px);
+}
+
+.value {
+  display: flex;
+  gap: 0.18em;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1;
+  text-shadow: 0 0 22px #00e5ff40;
+}
+
+/* fixed-width slot; clips the glyph while it drops in */
+.digit {
+  display: inline-block;
+  width: 0.62em;
+  text-align: center;
+  overflow: hidden;
+  padding-block: 0.08em;
+}
+
+.glyph {
+  display: inline-block;
+  animation: drop-in 160ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.colon {
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1;
+  padding-block: 0.04em;
+  margin-inline: clamp(6px, 1.2vw, 16px);
+  color: var(--text-secondary);
+}
+
+.label {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: clamp(0.5rem, 0.8vw, 0.68rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@keyframes drop-in {
+  from { transform: translateY(-75%); opacity: 0; }
+}
+
+@keyframes unit-in {
+  from { opacity: 0; transform: translateY(-14px); filter: blur(4px); }
+}
+
+@media (max-width: 760px) {
+  .value, .colon { font-size: clamp(1.45rem, 7.6vw, 2.4rem); }
+  .colon { margin-inline: clamp(3px, 1.4vw, 8px); }
+  .label { margin-top: 6px; font-size: 0.5rem; letter-spacing: 0.1em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip { transform: none; opacity: 1; filter: none; }
+  .unitWrap, .glyph { animation: none; }
+}
