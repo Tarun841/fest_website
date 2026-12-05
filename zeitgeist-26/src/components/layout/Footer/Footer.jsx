@@ -16,7 +16,7 @@ function Footer() {
             <span className={styles.brandName}>ZEITGEIST’26</span>
           </Link>
           <p className={styles.about}>
-            {SITE.tagline}, organised by the {SITE.organiser}, UCEK, JNTUK Kakinada.
+            {SITE.tagline}, organised by the {SITE.organiser}, UCEK, JNTUK Kakinada, on {SITE.dates}.
           </p>
           <RegisterButton className={styles.cta} />
         </div>

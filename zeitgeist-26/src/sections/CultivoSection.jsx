@@ -1,6 +1,5 @@
 import SectionHeader from '../components/common/SectionHeader.jsx'
 import QuickFacts from '../components/common/QuickFacts/QuickFacts.jsx'
-import RegisterButton from '../components/common/RegisterButton.jsx'
 import EventIcon from '../components/common/EventIcon.jsx'
 import { TBA } from '../data/site.js'
 import styles from './blocks.module.css'
@@ -31,9 +30,6 @@ function CultivoSection() {
                 title="Cultivo"
                 lead="Our vibrant cultural fest where participants express themselves through captivating solo and group dance performances — celebrating rhythm, creativity and the joy of dance."
               />
-              <div className="actions">
-                <RegisterButton />
-              </div>
             </div>
             <div className={styles.stack}>
               {CATEGORIES.map((c) => (
@@ -67,7 +63,6 @@ function CultivoSection() {
                 { label: 'Date', value: null },
                 { label: 'Stage', value: null },
                 { label: 'Team size', value: null },
-                { label: 'Fee', value: null },
               ]}
             />
           </div>

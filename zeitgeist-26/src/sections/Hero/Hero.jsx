@@ -1,6 +1,7 @@
 import Logo from '../../components/common/Logo/Logo.jsx'
 import Button from '../../components/common/Button/Button.jsx'
 import RegisterButton from '../../components/common/RegisterButton.jsx'
+import { SITE } from '../../data/site.js'
 import styles from './Hero.module.css'
 
 export default function Hero() {
@@ -9,7 +10,8 @@ export default function Hero() {
       <div className={styles.content}>
         <p className="chapter-label">Department of CSE · UCEK · JNTUK</p>
         <h1>ZEITGEIST<span>’26</span></h1>
-        <p className={styles.tagline}>A National-Level Technical Carnival</p>
+        <p className={styles.tagline}>{SITE.tagline}</p>
+        <p className={styles.dates}>{SITE.dates}</p>
         <div className={styles.actions}>
           <RegisterButton>Registration</RegisterButton>
           <Button to="/#events" variant="outline">Explore Events</Button>

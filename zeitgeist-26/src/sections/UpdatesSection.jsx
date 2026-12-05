@@ -1,5 +1,6 @@
 import SectionHeader from '../components/common/SectionHeader.jsx'
 import Notice from '../components/common/Notice.jsx'
+import { SITE } from '../data/site.js'
 import styles from './blocks.module.css'
 
 // Approved programme: [{ day, start, end, title, slug, venue }]
@@ -11,17 +12,17 @@ const MEDIA = []
 function UpdatesSection() {
   return (
     <section className="section" aria-label="Schedule and gallery">
-      <div className={`container ${styles.split}`} data-reveal>
-        <div id="schedule" className={styles.column}>
+      <div className={`container ${styles.split} ${styles.updatesGrid}`}>
+        <div id="schedule" className={styles.column} data-reveal>
           <SectionHeader eyebrow="Schedule" title="Fest schedule" />
           {PROGRAMME.length === 0 && (
             <Notice title="Schedule to be announced">
-              Day-wise timings and venues for every event, the hackathon and Cultivo will be published here once
-              approved.
+              <strong className={styles.scheduleDate}>{SITE.dates}</strong>
+              Day-wise timings and venues will be published here once approved.
             </Notice>
           )}
         </div>
-        <div id="gallery" className={styles.column}>
+        <div id="gallery" className={styles.column} data-reveal>
           <SectionHeader eyebrow="Gallery" title="Memories of Zeitgeist" />
           {MEDIA.length === 0 && (
             <Notice title="Gallery coming soon">

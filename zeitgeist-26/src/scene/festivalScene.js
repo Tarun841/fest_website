@@ -267,7 +267,7 @@ export function createFestivalScene(page) {
     fitted = false
     camera.aspect = width / Math.max(height, 1)
     camera.updateProjectionMatrix()
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width <= 760 ? 1.2 : 1.65))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width <= 760 ? 1 : 1.65))
     renderer.setSize(width, height, false)
   }
 
@@ -283,7 +283,6 @@ export function createFestivalScene(page) {
   function draw(now) {
     frame = requestAnimationFrame(draw)
     const mobile = width <= 760
-    if (mobile && previous && now - previous < 1000 / 32) return
     const dt = previous ? Math.min((now - previous) / 1000, 0.05) : 0.016
     previous = now
     elapsed += dt

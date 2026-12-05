@@ -3,13 +3,8 @@ import { useOutletContext } from 'react-router-dom'
 import SectionHeader from '../components/common/SectionHeader.jsx'
 import EventCard from '../components/common/EventCard/EventCard.jsx'
 import { CATEGORIES, EVENTS } from '../data/events.js'
+import { SITE } from '../data/site.js'
 import styles from './blocks.module.css'
-
-const groups = [
-  { id: 'special', label: 'Flagship programs' },
-  { id: 'event', label: 'Technical events' },
-  { id: 'contest', label: 'Contests' },
-]
 
 function EventsSection() {
   const { eventFilters: { category, query }, setEventFilters } = useOutletContext()
@@ -26,13 +21,15 @@ function EventsSection() {
   return (
     <section className="section" id="events" aria-labelledby="events-title" data-category={category}>
       <span className="ribbon-echo ribbon-echo--left" aria-hidden="true" />
-      <div className="container" data-reveal>
-        <SectionHeader
-          id="events-title"
-          eyebrow="Events & contests"
-          title="12 activities, one carnival"
-          lead="Technical events, contests, a flagship hackathon and Cultivo — find the ones that match your skills."
-        />
+      <div className="container">
+        <div data-reveal>
+          <SectionHeader
+            id="events-title"
+            eyebrow="Events & contests"
+            title="12 activities, one carnival"
+            lead={`Explore technical events, contests, the flagship hackathon and Cultivo across ${SITE.dates}.`}
+          />
+        </div>
 
         <div className={`${styles.filters} ${styles.mt}`} role="group" aria-label="Filter events">
           {CATEGORIES.map((c) => (
@@ -65,20 +62,15 @@ function EventsSection() {
         <p className={styles.eventResults} role="status">
           {filtered.length} {filtered.length === 1 ? 'activity' : 'activities'}
         </p>
-        {filtered.length === 0 ? (
-          <p className={styles.empty}>No events match your search.</p>
-        ) : groups.map(({ id, label }) => {
-          const entries = filtered.filter((event) => event.category === id)
-          if (!entries.length) return null
-          return (
-            <div className={styles.eventGroup} key={`${category}-${id}`}>
-              <h3 className={styles.eventGroupTitle} id={`event-group-${id}`}>{label}</h3>
-              <div className={styles.eventGrid} aria-labelledby={`event-group-${id}`}>
-                {entries.map((event, index) => <EventCard key={event.slug} event={event} index={index} />)}
-              </div>
+        <div data-reveal>
+          {filtered.length === 0 ? (
+            <p className={styles.empty}>No events match your search.</p>
+          ) : (
+            <div key={category} className={`${styles.eventGrid} content-enter`}>
+              {filtered.map((event) => <EventCard key={event.slug} event={event} />)}
             </div>
-          )
-        })}
+          )}
+        </div>
       </div>
     </section>
   )

@@ -11,16 +11,15 @@ const trackPointer = (e) => {
 }
 
 /** Event card: artwork, title, category, short description, View details. */
-function EventCard({ event, index = 0 }) {
+function EventCard({ event }) {
   return (
-    <article className={`${styles.card} ${styles[event.category]} glass event-result`}
-      style={{ '--event-delay': `${Math.min(index, 5) * 28}ms` }} onPointerMove={trackPointer}>
+    <article className={`${styles.card} ${styles[event.category]} glass`} onPointerMove={trackPointer}>
       <span className={styles.spotlight} aria-hidden="true" />
       <div className={styles.header}>
         <span className={styles.icon} aria-hidden="true"><EventIcon name={event.icon} size={24} /></span>
         <div>
           <p className={styles.category}>{CATEGORY_LABEL[event.category]}</p>
-          <h4 className={styles.title}>{event.title}</h4>
+          <h3 className={styles.title}>{event.title}</h3>
         </div>
       </div>
       <p className={styles.desc}>{event.description}</p>

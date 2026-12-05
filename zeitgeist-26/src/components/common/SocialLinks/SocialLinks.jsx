@@ -21,18 +21,19 @@ function SocialLinks({ className = '' }) {
   if (SOCIAL_LINKS.length === 0) return null
   return (
     <ul className={`${styles.list} ${className}`}>
-      {SOCIAL_LINKS.map(({ id, label, href }) => (
+      {SOCIAL_LINKS.map(({ id, label, handle, href }) => (
         <li key={id}>
           <a
             href={href}
-            className={`${styles.link} glass`}
-            aria-label={label}
+            className={`${styles.link} glass${handle ? ` ${styles.profile}` : ''}`}
+            aria-label={handle ? `${label} ${handle}` : label}
             target="_blank"
             rel="noreferrer"
           >
             <svg viewBox="0 0 24 24" className={styles.icon} fill="currentColor" aria-hidden="true">
               {ICONS[id]}
             </svg>
+            {handle && <span>{handle}</span>}
           </a>
         </li>
       ))}

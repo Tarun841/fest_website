@@ -10,11 +10,9 @@ export function useReveal() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const root = document.documentElement
-    if (reduce || !('IntersectionObserver' in window)) return undefined
+    if (!('IntersectionObserver' in window)) return undefined
 
-    root.classList.add('reveal-ready')
+    const targets = document.querySelectorAll('[data-reveal]:not(.is-revealed)')
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -24,19 +22,15 @@ export function useReveal() {
           }
         })
       },
-      // threshold 0: tall sections (e.g. the events grid on phones) reveal as
-      // soon as they enter, instead of after a large part is on screen
-      // positive bottom margin: start just before it scrolls in, so a user
-      // scrolling quickly never sees a blank area
-      { rootMargin: '0px 0px 12% 0px', threshold: 0 },
+      { rootMargin: '0px 0px -24px 0px', threshold: 0 },
     )
-    // wait a frame so the new page's DOM is in place
-    const raf = requestAnimationFrame(() => {
-      document.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((el) => observer.observe(el))
+    targets.forEach((element) => {
+      element.classList.add('reveal-ready')
+      observer.observe(element)
     })
     return () => {
-      cancelAnimationFrame(raf)
       observer.disconnect()
+      targets.forEach((element) => element.classList.remove('reveal-ready'))
     }
   }, [pathname])
 }

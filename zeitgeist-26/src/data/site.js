@@ -15,7 +15,7 @@ export const SITE = {
   shortOrg: 'Dept. of CSE · UCEK · JNTUK',
 
   // Confirmed facts only
-  dates: null, // e.g. 'March 12–13, 2026' once approved
+  dates: '22 & 23 December 2026',
   startDateISO: null, // enables the countdown, e.g. '2026-03-12T09:00:00+05:30'
   venue: 'UCEK, JNTUK Kakinada',
 
