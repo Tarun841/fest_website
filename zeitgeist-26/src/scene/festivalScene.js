@@ -288,7 +288,8 @@ export function createFestivalScene(page) {
     elapsed += dt
     const worldHeight = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
     const worldWidth = worldHeight * camera.aspect
-    const rect = markSlot.getBoundingClientRect()
+    // no hero on this page: park the shield off-screen (hidden), centred so the wave stays centred
+    const rect = markSlot?.getBoundingClientRect() ?? { left: width / 2, top: -height, width: 0, height: 0, bottom: -1 }
     const x = ((rect.left + rect.width / 2) / width - 0.5) * worldWidth
     const y = (0.5 - (rect.top + rect.height / 2) / height) * worldHeight
     const ease = fitted ? 1 - Math.exp(-dt * 6) : 1
@@ -307,7 +308,7 @@ export function createFestivalScene(page) {
     let bend = 0.7
     let tint = 0.28
     let visibleContent = 0
-    const category = events.dataset.category
+    const category = events?.dataset.category
     const track = { all: 1, event: 1, contest: 2, special: 3 }[category] ?? 1
     for (const { chapter, profile } of chapters) {
       const section = chapter.getBoundingClientRect()
@@ -372,7 +373,7 @@ export function createFestivalScene(page) {
     if (disposed) return
     host.append(renderer.domElement)
     resize()
-    attachRotation(hero)
+    if (shieldHandle) attachRotation(hero)
     window.addEventListener('resize', resize)
     window.addEventListener('pointermove', move, { passive: true })
     document.documentElement.addEventListener('pointerleave', reset)

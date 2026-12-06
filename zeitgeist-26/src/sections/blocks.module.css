@@ -129,15 +129,6 @@
   transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease;
 }
 
-.institutionTabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.institutionPanel[hidden] { display: none; }
-.institutionPanel p + p { margin-top: 12px; }
-
 .filterActive {
   color: var(--button-primary-text);
   background: var(--button-primary-bg);

@@ -1,111 +1,81 @@
-import { useState } from 'react'
-import SectionHeader from '../components/common/SectionHeader.jsx'
-import Button from '../components/common/Button/Button.jsx'
-import styles from './blocks.module.css'
+import styles from './AboutSection.module.css'
 
-const INSTITUTIONS = [
+const UniversityIcon = () => (
+  <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+    <path d="M32 4 4 18v5h56v-5L32 4Zm0 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z" />
+    <path d="M8 26h48v4H8zM11 33h7v19h-7zM22.5 33h7v19h-7zM34.5 33h7v19h-7zM46 33h7v19h-7zM6 55h52v5H6z" />
+  </svg>
+)
+
+const CodeIcon = () => (
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="5" y="7" width="54" height="38" rx="6" />
+    <path d="M26 54h12M32 45v9M24 20l-6 6 6 6M40 20l6 6-6 6M35 17l-6 18" />
+  </svg>
+)
+
+const ORGS = [
   {
-    id: 'ucek',
-    label: 'UCEK',
-    title: 'University College of Engineering Kakinada',
-    paragraphs: [
-      'University College of Engineering Kakinada, a premier institution under JNTU Kakinada, was originally established in 1946 as the College of Engineering, Vizagpatnam. Spread across a lush 110-acre campus in the port city of Kakinada, the college has a rich legacy of academic excellence and cultural heritage.',
-    ],
+    eyebrow: '01 / The University',
+    name: 'JNTUK',
+    full: 'Jawaharlal Nehru Technological University Kakinada',
+    text: 'Fostering technical education, research and innovation.',
+    mark: <img src="/jntuk-logo.png" alt="JNTUK seal" width="281" height="316" />,
   },
   {
-    id: 'jntuk',
-    label: 'JNTUK',
-    title: 'Jawaharlal Nehru Technological University, Kakinada (JNTUK)',
-    paragraphs: [
-      'Jawaharlal Nehru Technological University Kakinada (JNTUK) was established in 2008 under Act No. 30 of 2008 by the Government of Andhra Pradesh. It emerged as an autonomous entity from the erstwhile JNTU Hyderabad following the trifurcation of the university. Its roots trace back to the College of Engineering, Vizagapatnam, founded in 1946, making it one of the oldest engineering institutions in South India.',
-      'Headquartered in the port city of Kakinada, the university is spread over 100 acres and houses academic blocks, laboratories, libraries, hostels and sports facilities.',
-    ],
+    eyebrow: '02 / The Institution',
+    name: 'UCEK',
+    full: 'University College of Engineering Kakinada (A)',
+    text: 'A legacy of engineering education and academic excellence since 1946.',
+    mark: <UniversityIcon />,
   },
   {
-    id: 'cse',
-    label: 'Department of CSE',
-    title: 'Department of Computer Science and Engineering',
-    paragraphs: [
-      'The Department of Computer Science and Engineering connects classroom learning with real-world practice. Zeitgeist is the college fest organised by the department.',
-    ],
+    eyebrow: '03 / The Organizer',
+    name: 'CSE',
+    full: 'Department of Computer Science and Engineering',
+    text: 'Inspiring technological innovation, creativity and student excellence.',
+    mark: <CodeIcon />,
   },
 ]
 
-const OBJECTIVES = ['Learning', 'Creativity', 'Innovation', 'Collaboration']
-
 function AboutSection() {
-  const [activeTab, setActiveTab] = useState(0)
-
-  function handleTabKey(event, index) {
-    const last = INSTITUTIONS.length - 1
-    const next = {
-      ArrowLeft: index === 0 ? last : index - 1,
-      ArrowRight: index === last ? 0 : index + 1,
-      Home: 0,
-      End: last,
-    }[event.key]
-    if (next === undefined) return
-
-    event.preventDefault()
-    setActiveTab(next)
-    event.currentTarget.parentElement.children[next].focus()
-  }
-
   return (
-    <section className="section" id="about" aria-labelledby="about-title">
-      <span className="ribbon-echo ribbon-echo--right" aria-hidden="true" />
-      <div className={`container ${styles.split}`}>
+    <section className={styles.about} id="about" aria-labelledby="about-title">
+      <div className="container">
+        {/* each data-reveal group slides its children up in turn when it scrolls into view (useReveal) */}
         <div data-reveal>
-          <SectionHeader
-            id="about-title"
-            eyebrow="About Zeitgeist"
-            title="The college fest by the Department of CSE"
-            lead="Zeitgeist is a national-level technical fest organised by the Department of Computer Science and Engineering at University College of Engineering Kakinada, JNTUK. It brings students together for workshops, technical events, competitions and recreational activities."
-          />
-          <ul className={styles.tags} aria-label="Objectives">
-            {OBJECTIVES.map((o) => (
-              <li key={o} className="glass">
-                {o}
-              </li>
-            ))}
-          </ul>
-          <div className="actions">
-            <Button to="/#events" variant="outline">
-              Explore the events
-            </Button>
+          <p className={`${styles.eyebrow} ${styles.rise}`}>
+            01 / The Fest<span className={styles.grow} aria-hidden="true" />
+          </p>
+          <div className={styles.intro}>
+            <h2 id="about-title" className={styles.rise} style={{ '--i': 1 }}>About<br />Zeitgeist.</h2>
+            <span className={`${styles.divider} ${styles.rise}`} style={{ '--i': 2 }} aria-hidden="true" />
+            <div className={styles.copy}>
+              <p className={styles.rise} style={{ '--i': 2 }}>
+                Zeitgeist is a National-Level Technical Carnival organized by the Department of
+                Computer Science and Engineering, UCEK, JNTUK.
+              </p>
+              <p className={styles.rise} style={{ '--i': 3 }}>
+                A platform for technology, creativity and innovation, bringing students together to
+                learn, compete and collaborate.
+              </p>
+            </div>
           </div>
+          <hr className={`${styles.rule} ${styles.grow}`} style={{ '--i': 3 }} />
         </div>
-        <div className={styles.stack} data-reveal>
-          <div className={styles.institutionTabs} role="tablist" aria-label="About the organisers">
-            {INSTITUTIONS.map(({ id, label }, index) => (
-              <button
-                key={id}
-                id={`about-tab-${id}`}
-                type="button"
-                role="tab"
-                aria-selected={activeTab === index}
-                aria-controls={`about-panel-${id}`}
-                tabIndex={activeTab === index ? 0 : -1}
-                className={`glass ${styles.filter} ${activeTab === index ? styles.filterActive : ''}`}
-                onClick={() => setActiveTab(index)}
-                onKeyDown={(event) => handleTabKey(event, index)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          {INSTITUTIONS.map(({ id, title, paragraphs }, index) => (
-            <article
-              key={id}
-              id={`about-panel-${id}`}
-              role="tabpanel"
-              aria-labelledby={`about-tab-${id}`}
-              className={`card glass ${styles.institutionPanel} content-enter`}
-              tabIndex={0}
-              hidden={activeTab !== index}
-            >
-              <h3>{title}</h3>
-              {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+
+        <div className={styles.orgs} data-reveal>
+          {ORGS.map(({ eyebrow, name, full, text, mark }, i) => (
+            <article key={name} className={`${styles.org} ${styles.rise}`} style={{ '--i': i * 1.5 }}>
+              <p className={styles.eyebrow}>{eyebrow}</p>
+              <div className={styles.brand}>
+                <span className={styles.mark}>{mark}</span>
+                <div>
+                  <h3>{name}</h3>
+                  <p className={styles.full}>{full}</p>
+                </div>
+              </div>
+              <p className={styles.text}>{text}</p>
             </article>
           ))}
         </div>

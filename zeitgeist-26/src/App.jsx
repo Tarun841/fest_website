@@ -3,16 +3,17 @@ import Layout from './components/layout/Layout.jsx'
 import HomePage from './pages/HomePage.jsx'
 import EventDetailPage from './pages/EventDetailPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import SectionPage from './pages/SectionPage.jsx'
+import EventsSection from './sections/EventsSection.jsx'
+import HackathonSection from './sections/HackathonSection.jsx'
+import CultivoSection from './sections/CultivoSection.jsx'
 
-// One continuous page; event details open on their own route.
-// Sitemap paths from the design brief stay valid and lead to their section.
+// Home is one continuous page; Events, Hackathon and Cultivo have their own pages.
+// The other sitemap paths from the design brief stay valid and lead to their home-page section.
 const SECTION_ROUTES = {
   about: 'about',
-  events: 'events',
-  hackathon: 'hackathon',
   schedule: 'schedule',
   gallery: 'gallery',
-  cultivo: 'cultivo',
   team: 'team',
   sponsors: 'sponsors',
   contact: 'contact',
@@ -24,7 +25,10 @@ function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
+          <Route path="events" element={<SectionPage title="Events" description="Technical events and contests at ZEITGEIST’26." profile={1}><EventsSection /></SectionPage>} />
           <Route path="events/:slug" element={<EventDetailPage />} />
+          <Route path="hackathon" element={<SectionPage title="Hackathon" description="The ZEITGEIST’26 hackathon." profile={4}><HackathonSection /></SectionPage>} />
+          <Route path="cultivo" element={<SectionPage title="Cultivo" description="Cultivo at ZEITGEIST’26." profile={2}><CultivoSection /></SectionPage>} />
           {Object.entries(SECTION_ROUTES).map(([path, id]) => (
             <Route key={path} path={path} element={<Navigate to={`/#${id}`} replace />} />
           ))}

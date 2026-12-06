@@ -1,0 +1,56 @@
+.countdown {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: #f2eeff;
+}
+.unit { display: flex; align-items: flex-start; }
+.cell { display: grid; justify-items: center; gap: clamp(4px, 1.2vh, 10px); min-width: clamp(64px, 9vw, 120px); }
+.value {
+  display: flex;
+  font: 300 clamp(1.9rem, min(4.6vw, 7vh), 3.75rem)/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+.sep {
+  padding-inline: clamp(6px, 1.4vw, 18px);
+  font: 200 clamp(1.7rem, min(4vw, 6vh), 3.25rem)/1 var(--font-body);
+  color: #b5d5ff80;
+}
+.label {
+  color: #c9c2e6;
+  font-size: clamp(.65rem, .9vw, .78rem);
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+/* rolling digit: old and new share one grid cell, the cell clips them */
+.digit {
+  display: inline-grid;
+  overflow: hidden;
+  height: 1.1em;
+  align-items: center;
+}
+.digit > * { grid-area: 1 / 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .in { animation: digit-in 520ms cubic-bezier(.22, 1, .36, 1) both; }
+  .out { animation: digit-out 520ms cubic-bezier(.22, 1, .36, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .out { display: none; }
+}
+
+@keyframes digit-in {
+  from { transform: translateY(-100%); opacity: 0; filter: blur(3px); }
+}
+@keyframes digit-out {
+  to { transform: translateY(100%); opacity: 0; filter: blur(3px); }
+}
+
+@media (max-width: 520px) {
+  .cell { min-width: 56px; gap: 6px; }
+  .sep { padding-inline: 2px; }
+  .label { letter-spacing: .14em; }
+}

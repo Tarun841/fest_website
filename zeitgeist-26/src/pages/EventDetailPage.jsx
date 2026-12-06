@@ -28,7 +28,7 @@ function EventDetailPage() {
     <div className="event-detail">
       <PageHeader eyebrow={CATEGORY_LABEL[event.category]} title={event.title} lead={event.pitch}>
         <RegisterButton url={event.registrationUrl} />
-        <Button to="/#events" variant="outline" onClick={(click) => {
+        <Button to="/events" variant="outline" onClick={(click) => {
           if (!state?.fromEvents || click.button !== 0 || click.metaKey || click.ctrlKey || click.shiftKey || click.altKey) return
           click.preventDefault()
           navigate(-1)

@@ -13,6 +13,8 @@
 }
 
 .festival-home { position: relative; isolation: isolate; }
+/* a section on its own page: clear the fixed navbar, fill at least one screen */
+.festival-page { min-height: 100svh; padding-top: 76px; }
 .festival-home .ribbon-echo { display: none; }
 
 .festival-intro {

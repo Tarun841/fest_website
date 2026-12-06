@@ -2,15 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Hero from '../sections/Hero/Hero.jsx'
 import Logo from '../components/common/Logo/Logo.jsx'
-import Countdown from '../components/common/Countdown.jsx'
 import AboutSection from '../sections/AboutSection.jsx'
-import EventsSection from '../sections/EventsSection.jsx'
-import HackathonSection from '../sections/HackathonSection.jsx'
-import CultivoSection from '../sections/CultivoSection.jsx'
 import UpdatesSection from '../sections/UpdatesSection.jsx'
 import PeopleSection from '../sections/PeopleSection.jsx'
 import ContactSection from '../sections/ContactSection.jsx'
 import { usePageMeta } from '../hooks/usePageMeta.js'
+import { useFestivalScene } from '../hooks/useFestivalScene.js'
 import { SITE } from '../data/site.js'
 import '../styles/festival.css'
 
@@ -73,23 +70,37 @@ function HomePage() {
     return () => preference.removeEventListener('change', sync)
   }, [])
 
+  useFestivalScene(page, !reducedMotion)
+
+  // Hero → About page transition, driven by scroll so it plays for clicks and wheel alike:
+  // the hero sinks back (--leave 0→1) while About rises up into place (--enter 0→1).
   useEffect(() => {
     if (reducedMotion) return
-    const element = page.current
-    let cancelled = false
-    let dispose
-    import('../scene/festivalScene.js').then(({ createFestivalScene }) => {
-      if (!cancelled) dispose = createFestivalScene(element)
-    }).catch((error) => console.warn('Festival scene unavailable', error))
+    const hero = page.current.querySelector('#home')
+    const about = page.current.querySelector('#about')
+    let frame
+    const update = () => {
+      frame = undefined
+      const vh = window.innerHeight
+      let top = 0 // About's layout position, ignoring its own transform
+      for (let el = about; el; el = el.offsetParent) top += el.offsetTop
+      hero.style.setProperty('--leave', Math.min(Math.max(window.scrollY / vh, 0), 1).toFixed(4))
+      about.style.setProperty('--enter', Math.min(Math.max(1 - (top - window.scrollY) / vh, 0), 1).toFixed(4))
+    }
+    const schedule = () => { frame ??= requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
     return () => {
-      cancelled = true
-      dispose?.()
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
     }
   }, [reducedMotion])
 
   usePageMeta(
     null,
-    'ZEITGEIST’26 — A National-Level Technical Carnival by the Department of CSE, UCEK, JNTUK Kakinada. Events, contests, hackathon and Cultivo.',
+    'ZEITGEIST’26 — A National-Level Technical Carnival by the Department of CSE, UCEK, JNTUK Kakinada.',
   )
 
   return (
@@ -114,11 +125,7 @@ function HomePage() {
       <div ref={page} className="festival-home" data-intro-loading={intro === 'loading' || undefined}>
         <div className="scene-backdrop" aria-hidden="true"><div className="scene-canvas" /></div>
         <Hero />
-        <Countdown />
         <Chapter profile={0}><AboutSection /></Chapter>
-        <Chapter profile={1}><EventsSection /></Chapter>
-        <Chapter profile={4}><HackathonSection /></Chapter>
-        <Chapter profile={2}><CultivoSection /></Chapter>
         <Chapter profile={5}><UpdatesSection /></Chapter>
         <Chapter profile={3}><PeopleSection /></Chapter>
         <Chapter profile={6}><ContactSection /></Chapter>
