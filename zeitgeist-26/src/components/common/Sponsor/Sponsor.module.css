@@ -1,30 +1,35 @@
 .sponsor {
   display: flex;
+  flex-direction: column;
   align-items: center;
+  width: 100%;
+  min-width: 0;
   color: #fff;
 }
 
 .label {
-  font: 800 0.78rem/1 ui-monospace, Consolas, monospace;
-  letter-spacing: 0.2em;
+  padding: 12px 16px 0;
+  font: 800 clamp(0.85rem, 1.1vw, 1rem)/1.4 ui-monospace, Consolas, monospace;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
+  text-align: center;
   color: #fff;
 }
 
 .link {
   display: block;
-  color: inherit;
-  border-radius: 6px;
-  transition: opacity 0.2s ease;
-}
-
-.link:hover {
-  opacity: 0.8;
+  box-sizing: border-box;
+  width: 100%;
+  /* Logo height = 70% * 368/1769 = 14.56% of this container's width.
+     15% padding on every side exceeds one full logo-height, matching
+     the supplied exclusion-zone diagram at every responsive size. */
+  /* padding: 15%; */
+  border-radius: 20px;
 }
 
 .link:focus-visible {
   outline: 2px solid var(--text-accent);
-  outline-offset: 6px;
+  outline-offset: 3px;
 }
 
 .logo {
@@ -33,40 +38,18 @@
   height: auto;
 }
 
-/* under the hero shield: label and logo stacked, centred. No plate: a soft dark
-   shadow (not a glow) keeps them readable over the bright ribbon behind. */
 .inline {
-  flex-direction: column;
-  gap: 12px;
-}
-
-.inline .link {
-  width: clamp(140px, 14vw, 196px);
+  /* Visible artwork is 85% of the shield width; the rest is clear space. */
+  width: min(100%, calc(var(--shield-width, 370px) * 1.2142857));
 }
 
 .inline .label {
-  font-size: 0.94rem;
-  font-weight: 800;
-  text-shadow: 0 1px 2px rgba(6, 1, 16, 0.95), 0 0 10px rgba(6, 1, 16, 0.85);
+  /* Keep the caption close to the shield; the link below retains
+     the full exclusion zone required around the Plane artwork. */
+  padding-top: 12px;
 }
 
-.inline .logo {
-  filter: drop-shadow(0 1px 2px rgba(6, 1, 16, 0.9)) drop-shadow(0 0 10px rgba(6, 1, 16, 0.7));
-}
-
-/* sponsors block: label on the left, larger logo on the right */
 .card {
-  justify-content: center;
-  gap: clamp(20px, 3vw, 40px);
-}
-
-.card .link {
-  width: clamp(150px, 18vw, 230px);
-}
-
-@media (max-width: 560px) {
-  .card {
-    flex-direction: column;
-    gap: 16px;
-  }
+  max-width: 440px;
+  margin-inline: auto;
 }

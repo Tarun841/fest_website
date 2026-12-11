@@ -1,20 +1,18 @@
-import { PLANE_PATH, PLANE_VIEWBOX } from './planeLogo.js'
+import planeLogo from '../../../assets/brands/plane-logo-white.svg'
 import styles from './Sponsor.module.css'
 
 const PLANE_URL = 'https://plane.so'
 
-/** The Plane logo as vector, in the current text colour. */
+/** Official Plane symbol and wordmark, preserved without alterations. */
 export function PlaneLogo({ className = '' }) {
   return (
-    <svg className={className} viewBox={PLANE_VIEWBOX} role="img" aria-label="Plane" xmlns="http://www.w3.org/2000/svg">
-      <path d={PLANE_PATH} fill="currentColor" fillRule="evenodd" />
-    </svg>
+    <img className={className} src={planeLogo} width="1769" height="368" alt="Plane" />
   )
 }
 
 /**
  * "Sponsored by Plane".
- *  variant="inline" – small, under the hero shield
+ *  variant="inline" – under the hero shield
  *  variant="card"   – the sponsors block on the home page
  */
 function Sponsor({ variant = 'inline', className = '' }) {
