@@ -19,7 +19,7 @@ const SECTION_ROUTES = {
   contact: 'contact',
 }
 
-/** The full festival site. Loaded only once the site is open (see launch/siteMode.js). */
+/** The full festival site. */
 function FestRoutes() {
   return (
     <Routes>

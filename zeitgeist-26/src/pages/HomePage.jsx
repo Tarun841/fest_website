@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useLocation } from 'react-router-dom'
 import Hero from '../sections/Hero/Hero.jsx'
 import Logo from '../components/common/Logo/Logo.jsx'
 import AboutSection from '../sections/AboutSection.jsx'
@@ -28,11 +27,8 @@ function HomePage() {
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
-  // arriving from /launch: always open with the splash screen, held a little longer
-  const fromLaunch = Boolean(useLocation().state?.fromLaunch)
   const [intro, setIntro] = useState(() => {
     const { hash } = window.location
-    if (fromLaunch && !reducedMotion) return 'loading'
     return !hasOpenedHome && !reducedMotion && (!hash || hash === '#home') ? 'loading' : 'hidden'
   })
 
@@ -45,7 +41,7 @@ function HomePage() {
 
     const element = page.current
     const beganAt = performance.now()
-    const minimumShown = fromLaunch ? 1600 : 600
+    const minimumShown = 600
     const reveal = () => setIntro('leaving')
     let revealTimer
     const onReady = () => {
@@ -63,7 +59,7 @@ function HomePage() {
       window.clearTimeout(revealTimer)
       window.clearTimeout(timeout)
     }
-  }, [intro, reducedMotion, fromLaunch])
+  }, [intro, reducedMotion])
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
