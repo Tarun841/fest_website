@@ -180,9 +180,7 @@ export function createFestivalScene(page) {
 
   const wave = new THREE.Group()
   const waveTime = { value: 0 }
-  // data-scene-hero: a page without the hero (Coming Soon, /launch) that still wants the full hero ribbon
-  const heroBackdrop = 'sceneHero' in page.dataset
-  const waveStrength = { value: page.querySelector('#home') || heroBackdrop ? 0.85 : 0.12 }
+  const waveStrength = { value: page.querySelector('#home') ? 0.85 : 0.12 }
   const composition = { value: new THREE.Vector3(2.1, 0.8, 0.25) }
   for (const layer of [1, 0.55, 0]) {
     const surface = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 150, 24), new THREE.ShaderMaterial({
@@ -346,7 +344,7 @@ export function createFestivalScene(page) {
     ambientShield.visible = opacity > 0.005
     ambientShield.scale.setScalar(Math.min(worldWidth * 0.55, worldHeight * 0.42))
     ambientShield.rotation.set(0, 0, 0)
-    const heroProgress = heroBackdrop ? 0 : markSlot ? THREE.MathUtils.smoothstep(window.scrollY, 0, height * 0.65) : 1
+    const heroProgress = markSlot ? THREE.MathUtils.smoothstep(window.scrollY, 0, height * 0.65) : 1
     waveStrength.value = mix(waveStrength.value, mix(0.85, 0.12, heroProgress), ease)
 
     composition.value.set(

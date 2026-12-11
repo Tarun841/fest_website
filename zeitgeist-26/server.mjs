@@ -1,13 +1,10 @@
 // Production server for the built site (dist/), used by `npm start` on Railway.
 //  - Pages (index.html) are sent with "Cache-Control: no-cache", so browsers check
-//    for a new version on every visit: a redeploy, or switching VITE_SITE_MODE to
-//    live, shows up at once instead of an old copy kept for hours.
+//    for a new version on every visit: a redeploy
+//    shows up at once instead of an old copy kept for hours.
 //  - Files in /assets/ have a content hash in their name, so they are cached for a year.
 //  - Any other path that is not a file gets index.html (the app's router handles it).
 //  - Text files are gzipped.
-//  - VITE_SITE_MODE (production | live) is read when the server starts and written
-//    into index.html as window.__SITE_MODE__, so changing that Railway variable takes
-//    effect on the restart Railway does, without a rebuild (see src/launch/siteMode.js).
 import { createServer } from 'node:http'
 import { readFileSync, statSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
@@ -16,9 +13,6 @@ import { gzipSync } from 'node:zlib'
 
 const ROOT = fileURLToPath(new URL('./dist/', import.meta.url))
 const PORT = Number(process.env.PORT) || 3000
-// unset or unknown: no override, the page uses the mode it was built with (.env)
-const SITE_MODE = ['production', 'live'].includes(process.env.VITE_SITE_MODE) ? process.env.VITE_SITE_MODE : null
-const INDEX = join(ROOT, 'index.html')
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -53,17 +47,13 @@ function load(full) {
   if (!entry) {
     const st = statSync(full)
     if (!st.isFile()) return null
-    let body = readFileSync(full)
+    const body = readFileSync(full)
     const ext = extname(full).toLowerCase()
-    if (full === INDEX && SITE_MODE) {
-      const script = `<script>window.__SITE_MODE__=${JSON.stringify(SITE_MODE)}</script>`
-      body = Buffer.from(body.toString('utf8').replace('<head>', `<head>${script}`))
-    }
     entry = {
       ext,
       body,
       gzip: COMPRESSIBLE.has(ext) && body.length > 1024 ? gzipSync(body) : null,
-      etag: `"${body.length.toString(36)}-${Math.round(st.mtimeMs).toString(36)}-${SITE_MODE || 'built'}"`,
+      etag: `"${body.length.toString(36)}-${Math.round(st.mtimeMs).toString(36)}"`,
     }
     cache.set(full, entry)
   }
@@ -126,4 +116,4 @@ createServer((req, res) => {
   headers['Content-Length'] = body.length
   res.writeHead(200, headers)
   res.end(req.method === 'HEAD' ? undefined : body)
-}).listen(PORT, '0.0.0.0', () => console.log(`Serving dist/ on port ${PORT} (site mode: ${SITE_MODE || 'as built'})`))
+}).listen(PORT, '0.0.0.0', () => console.log(`Serving dist/ on port ${PORT}`))

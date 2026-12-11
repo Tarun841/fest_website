@@ -11,15 +11,9 @@ npm run build
 npm run lint
 ```
 
-## Edit the scene
+## The scene
 
-`artwork/zeitgeist-ribbon.blend` is the editable Blender 4.5 scene. It contains three translucent ribbon surfaces, a 21-second shape-key loop, camera, and lighting. To regenerate it with Blender on the command path, run:
-
-```sh
-blender --background --factory-startup --python artwork/build_ribbon.py -- artwork/zeitgeist-ribbon.blend
-```
-
-The website runs independently of Blender. The Blender file previews the ribbon's hero geometry. The Three.js scene in `src/scene/festivalScene.js` bends the ribbon around each chapter and changes its tint and shape with the event filters. The ribbon loops independently of pointer input. Drag the extruded hero shield sideways or focus it and use the arrow keys. A translucent shield stays centered behind the chapters with a gentle rotation.
+The Three.js scene in `src/scene/festivalScene.js` bends the ribbon around each chapter and changes its tint and shape with the event filters. The ribbon loops independently of pointer input. Drag the extruded hero shield sideways or focus it and use the arrow keys. A translucent shield stays centered behind the chapters with a gentle rotation.
 
 The static hero appears during loading and serves as the automatic fallback for reduced motion and unavailable WebGL.
 
