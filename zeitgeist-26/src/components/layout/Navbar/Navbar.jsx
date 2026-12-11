@@ -2,8 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Logo from '../../common/Logo/Logo.jsx'
 import RegisterButton from '../../common/RegisterButton.jsx'
-import { MORE_LINKS, NAV_LINKS, SECTION_IDS } from '../../../data/navigation.js'
+import { MORE_LINKS, NAV_LINKS, PAGE_LINKS, SECTION_IDS } from '../../../data/navigation.js'
 import { useActiveSection } from '../../../hooks/useActiveSection.js'
+import { glideTo } from '../../../hooks/glideTo.js'
 import styles from './Navbar.module.css'
 
 
@@ -19,7 +20,7 @@ function Navbar() {
   const onHome = pathname === '/'
   const spied = useActiveSection(SECTION_IDS, onHome)
   // on the home page: the section in view; on event pages: "events"
-  const activeId = onHome ? spied ?? 'home' : pathname.startsWith('/events') ? 'events' : null
+  const activeId = onHome ? spied ?? 'home' : PAGE_LINKS.find((l) => pathname.startsWith(l.to))?.id ?? null
   const moreActive = MORE_LINKS.some((l) => l.id === activeId)
 
   function moveIndicator(link) {
@@ -54,13 +55,12 @@ function Navbar() {
     return () => observer.disconnect()
   }, [activeId])
 
-  // Clicking the section you are already on (same hash) still scrolls to it
+  // On the home page, start the section glide on the click itself (also when the
+  // hash is unchanged); the router's own scroll for the same target is then a no-op.
   const goTo = (id) => {
     setMenuOpen(false)
     setMoreOpen(false)
-    if (onHome && hash === `#${id}`) {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' })
-    }
+    if (onHome) glideTo(document.getElementById(id))
   }
 
   // Close menus on navigation

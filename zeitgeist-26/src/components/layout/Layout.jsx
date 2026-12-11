@@ -4,6 +4,7 @@ import Navbar from './Navbar/Navbar.jsx'
 import Footer from './Footer/Footer.jsx'
 import { useDesignScale } from '../../hooks/useDesignScale.js'
 import { useReveal } from '../../hooks/useReveal.js'
+import { glideTo } from '../../hooks/glideTo.js'
 import '../../styles/transitions.css'
 
 /**
@@ -47,7 +48,8 @@ function ScrollManager() {
       const el = document.getElementById(location.hash.slice(1))
       if (el) {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        el.scrollIntoView({ behavior: changedPage || navType === 'POP' || reduce ? 'instant' : 'smooth', block: 'start' })
+        if (changedPage || navType === 'POP' || reduce) el.scrollIntoView({ behavior: 'instant', block: 'start' })
+        else glideTo(el) // usually already running: links start it on click
         return
       }
     }
@@ -72,7 +74,8 @@ function Layout() {
         Skip to content
       </a>
       <Navbar />
-      <ViewTransition name="festival-page">
+      {/* keyed by page: crossfade only when the page changes, not on in-page #section links (which glide instead) */}
+      <ViewTransition key={pathname} name="festival-page" update="none">
         <main id="main" tabIndex={-1}>
           <div key={pathname} className={navigation === 'POP' ? 'route-page route-pop' : 'route-page'}>
             <Outlet context={{ eventFilters, setEventFilters }} />

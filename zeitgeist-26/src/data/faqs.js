@@ -1,5 +1,10 @@
-// Answers avoid unconfirmed specifics (fees, dates, refunds) per the brief.
+import { SITE } from './site.js'
+
 export const FAQS = [
+  {
+    q: 'When is Zeitgeist’26?',
+    a: `Zeitgeist’26 takes place on ${SITE.dates}.`,
+  },
   {
     q: 'Who can participate in Zeitgeist’26?',
     a: 'Zeitgeist is a national-level fest open to undergraduate and postgraduate students from any recognised institution. Some events may have additional eligibility, listed on their pages.',

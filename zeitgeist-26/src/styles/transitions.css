@@ -40,8 +40,12 @@
   .route-page { animation: route-fade 210ms ease-out both; }
 }
 
-.event-result {
-  animation: page-enter 230ms cubic-bezier(.22, 1, .36, 1) var(--event-delay, 0ms) backwards;
+.content-enter {
+  animation: content-enter 340ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes content-enter {
+  from { opacity: .45; transform: translateY(6px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -49,5 +53,5 @@
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
 
-  .event-result, .route-page { animation: none; }
+  .content-enter, .route-page { animation: none; }
 }

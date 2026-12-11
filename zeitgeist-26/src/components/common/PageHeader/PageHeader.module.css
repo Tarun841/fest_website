@@ -1,7 +1,7 @@
 .header {
   position: relative;
   overflow: hidden;
-  padding: clamp(140px, 16vw, 190px) 0 clamp(56px, 7vw, 84px);
+  padding: clamp(112px, 12vw, 144px) 0 clamp(36px, 5vw, 60px);
   isolation: isolate;
 }
 
@@ -34,13 +34,10 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(40px, 6.2vw, 76px);
+  font-size: clamp(36px, 4.8vw, 60px);
   line-height: 1.02;
-  letter-spacing: 0.02em;
+  letter-spacing: -.035em;
   color: var(--text-primary);
-  transform: skewX(var(--display-slant));
-  transform-origin: 0 100%;
-  text-shadow: 0 0 0.3em color-mix(in srgb, var(--glow-ui-purple) 55%, transparent);
 }
 
 .lead {

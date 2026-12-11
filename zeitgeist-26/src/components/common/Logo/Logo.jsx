@@ -14,8 +14,9 @@ import styles from './Logo.module.css'
  *  variant="mark" – shield only
  *  variant="full" – shield + ZEITGEIST'26 wordmark
  * Pass title="" when the logo is decorative (e.g. next to visible text).
+ * Pass glow={false} for the plain logo without the cyan halo.
  */
-function Logo({ variant = 'mark', className = '', title = "Zeitgeist'26" }) {
+function Logo({ variant = 'mark', className = '', title = "Zeitgeist'26", glow = true }) {
   const uid = useId().replace(/:/g, '')
   const clipId = `${uid}-clip`
   const glowId = `${uid}-glow`
@@ -58,7 +59,7 @@ function Logo({ variant = 'mark', className = '', title = "Zeitgeist'26" }) {
         </filter>
       </defs>
 
-      <path d={outline} fillRule="evenodd" fill="#00E0F0" filter={`url(#${glowId})`} />
+      <path d={outline} fillRule="evenodd" fill="#00E0F0" filter={glow ? `url(#${glowId})` : undefined} />
       <image
         href={shading}
         x="0"
