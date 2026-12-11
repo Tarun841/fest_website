@@ -1,40 +1,32 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import Layout from './components/layout/Layout.jsx'
-import HomePage from './pages/HomePage.jsx'
-import EventDetailPage from './pages/EventDetailPage.jsx'
-import NotFoundPage from './pages/NotFoundPage.jsx'
-import SectionPage from './pages/SectionPage.jsx'
-import EventsSection from './sections/EventsSection.jsx'
-import HackathonSection from './sections/HackathonSection.jsx'
-import CultivoSection from './sections/CultivoSection.jsx'
+import { lazy, Suspense, useCallback, useState } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { markLaunched, siteIsOpen } from './launch/siteMode.js'
 
-// Home is one continuous page; Events, Hackathon and Cultivo have their own pages.
-// The other sitemap paths from the design brief stay valid and lead to their home-page section.
-const SECTION_ROUTES = {
-  about: 'about',
-  schedule: 'schedule',
-  gallery: 'gallery',
-  team: 'team',
-  sponsors: 'sponsors',
-  contact: 'contact',
-}
+// Each screen is its own download, so "Coming Soon" visitors never load the 3D site.
+const FestRoutes = lazy(() => import('./FestRoutes.jsx'))
+const ComingSoonPage = lazy(() => import('./launch/ComingSoonPage.jsx'))
+const LaunchPage = lazy(() => import('./launch/LaunchPage.jsx'))
 
+/*
+ * /launch is always the launch page. Every other path shows the full site once it
+ * is open (VITE_SITE_MODE=live, or launched in this browser), "Coming Soon" until then.
+ */
 function App() {
+  const [open, setOpen] = useState(siteIsOpen)
+  const launch = useCallback(() => {
+    markLaunched()
+    setOpen(true)
+  }, [])
+  const reset = useCallback(() => setOpen(siteIsOpen()), [])
+
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="events" element={<SectionPage title="Events" description="Technical events and contests at ZEITGEIST’26." profile={1}><EventsSection /></SectionPage>} />
-          <Route path="events/:slug" element={<EventDetailPage />} />
-          <Route path="hackathon" element={<SectionPage title="Hackathon" description="The ZEITGEIST’26 hackathon." profile={4}><HackathonSection /></SectionPage>} />
-          <Route path="cultivo" element={<SectionPage title="Cultivo" description="Cultivo at ZEITGEIST’26." profile={2}><CultivoSection /></SectionPage>} />
-          {Object.entries(SECTION_ROUTES).map(([path, id]) => (
-            <Route key={path} path={path} element={<Navigate to={`/#${id}`} replace />} />
-          ))}
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
+      <Suspense fallback={<div className="app-loading" aria-hidden="true" />}>
+        <Routes>
+          <Route path="/launch" element={<LaunchPage onLaunch={launch} onReset={reset} />} />
+          <Route path="*" element={open ? <FestRoutes /> : <ComingSoonPage />} />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }

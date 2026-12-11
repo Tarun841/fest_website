@@ -3,6 +3,7 @@ import Logo from '../../components/common/Logo/Logo.jsx'
 import Button from '../../components/common/Button/Button.jsx'
 import Countdown from '../../components/common/Countdown.jsx'
 import RegisterButton from '../../components/common/RegisterButton.jsx'
+import Sponsor from '../../components/common/Sponsor/Sponsor.jsx'
 import { SITE } from '../../data/site.js'
 import { glideTo } from '../../hooks/glideTo.js'
 import styles from './Hero.module.css'
@@ -31,8 +32,9 @@ export default function Hero() {
           type="button"
           data-shield-handle
           aria-label="Spin the Zeitgeist shield"
-          aria-description="Drag sideways or use the arrow keys to turn the shield. It returns to face forward when released."
+          aria-description="Drag sideways or use the arrow keys to turn the shield. When released it spins back to where it started."
         />
+        <Sponsor className={styles.sponsor} />
       </div>
       <Link className={styles.scroll} to="/#about" onClick={() => glideTo(document.getElementById('about'))}><span aria-hidden="true" /> Discover the fest</Link>
     </section>

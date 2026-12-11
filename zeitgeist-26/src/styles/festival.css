@@ -27,6 +27,14 @@
   background: radial-gradient(ellipse at 50% 42%, #29134d, #0a0318 68%);
 }
 
+/* Page changes run as a view transition, and its animating page layer is drawn above
+   everything else. The splash gets its own layer (drawn above the page, not animated)
+   so the page never shows over it, e.g. when /launch hands over to the home page. */
+.festival-intro { view-transition-name: festival-intro; }
+::view-transition-group(festival-intro),
+::view-transition-old(festival-intro),
+::view-transition-new(festival-intro) { animation: none; }
+
 .festival-intro[data-phase='leaving'] {
   pointer-events: none;
   animation: festival-intro-exit 570ms cubic-bezier(.76, 0, .24, 1) forwards;

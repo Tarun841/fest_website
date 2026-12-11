@@ -1,6 +1,7 @@
-﻿import SectionHeader from '../components/common/SectionHeader.jsx'
+import SectionHeader from '../components/common/SectionHeader.jsx'
 import ProfileCard from '../components/common/ProfileCard/ProfileCard.jsx'
 import Button from '../components/common/Button/Button.jsx'
+import Sponsor from '../components/common/Sponsor/Sponsor.jsx'
 import { TEAM_GROUPS } from '../data/team.js'
 import { SITE } from '../data/site.js'
 import styles from './blocks.module.css'
@@ -12,16 +13,21 @@ function PeopleSection() {
       <div className="container" data-reveal>
         <div className={styles.column}>
           <SectionHeader id="team-title" eyebrow="The people behind the fest" title="Meet the organisers" />
-          <div className={styles.teamGrid}>
-            {TEAM_GROUPS.flatMap((group) =>
-              group.members.map((member) => (
-                <ProfileCard key={member.name} name={member.name} role={member.role} photo={member.photo} />
-              )),
-            )}
-          </div>
+          {TEAM_GROUPS.map((group) => (
+            <div key={group.id} className={styles.teamGroup}>
+              {group.showTitle && <h3 className={`eyebrow ${styles.teamGroupTitle}`}>{group.title}</h3>}
+              <div className={styles.teamGrid}>
+                {group.members.map((member) => (
+                  <ProfileCard key={member.name} name={member.name} role={member.role} photo={member.photo} />
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
-        <p className="note">Student coordinators and event teams will be listed once confirmed.</p>
-        <article id="sponsors" className={`card glass ${styles.sponsorBanner}`}>
+        <div id="sponsors" className={`card glass ${styles.sponsorStrip}`}>
+          <Sponsor variant="card" />
+        </div>
+        <article className={`card glass ${styles.sponsorBanner}`}>
           <div>
             <h3>Partner with Zeitgeist</h3>
             <p>Connect with students building, coding and creating. Support the next generation of computer science talent.</p>

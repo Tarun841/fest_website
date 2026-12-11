@@ -42,8 +42,11 @@
 .shieldHandle {
   display: none;
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
   width: var(--shield-width);
+  aspect-ratio: 770 / 694; /* covers only the shield, not the sponsor below it */
   margin-inline: auto;
   padding: 0;
   border: 0;
@@ -54,6 +57,7 @@
 }
 :global([data-scene-ready]) .shieldHandle { display: block; }
 .shieldHandle:active { cursor: grabbing; }
+.sponsor { margin-top: clamp(14px, 2vw, 24px); }
 .scroll {
   grid-column: 1 / -1;
   justify-self: start;

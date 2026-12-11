@@ -180,7 +180,9 @@ export function createFestivalScene(page) {
 
   const wave = new THREE.Group()
   const waveTime = { value: 0 }
-  const waveStrength = { value: page.querySelector('#home') ? 0.85 : 0.12 }
+  // data-scene-hero: a page without the hero (Coming Soon, /launch) that still wants the full hero ribbon
+  const heroBackdrop = 'sceneHero' in page.dataset
+  const waveStrength = { value: page.querySelector('#home') || heroBackdrop ? 0.85 : 0.12 }
   const composition = { value: new THREE.Vector3(2.1, 0.8, 0.25) }
   for (const layer of [1, 0.55, 0]) {
     const surface = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 150, 24), new THREE.ShaderMaterial({
@@ -232,6 +234,7 @@ export function createFestivalScene(page) {
   let disposed = false
   const hero = { handle: shieldHandle, turn: 0, returnAt: 0 }
   const fullTurn = Math.PI * 2
+  const unwindSpeed = fullTurn * 2.5 // fastest spin-back, radians per second
   const interactions = new AbortController()
 
   function attachRotation(control) {
@@ -307,9 +310,12 @@ export function createFestivalScene(page) {
     gaze.lerp(pointer, ease)
     shield.position.set(x + gaze.x * 0.12, y + gaze.y * 0.10, 0)
     shield.scale.setScalar(rect.width / width * worldWidth)
-    // Settle at the nearest complete turn so release always restores the front face.
+    // On release, spin back through every turn the visitor added, ending at the starting angle.
+    // Eases in near the end; capped so a big spin visibly rewinds instead of snapping back.
     if (!hero.drag && now >= hero.returnAt) {
-      hero.turn = mix(hero.turn, Math.round(hero.turn / fullTurn) * fullTurn, 1 - Math.exp(-dt * 5))
+      const step = -hero.turn * (1 - Math.exp(-dt * 4))
+      const maxStep = unwindSpeed * dt
+      hero.turn += THREE.MathUtils.clamp(step, -maxStep, maxStep)
     }
     shield.rotation.y = mix(shield.rotation.y, hero.turn, hero.drag ? Math.max(ease, 0.48) : ease)
     shield.rotation.x = mix(shield.rotation.x, 0, ease)
@@ -340,7 +346,7 @@ export function createFestivalScene(page) {
     ambientShield.visible = opacity > 0.005
     ambientShield.scale.setScalar(Math.min(worldWidth * 0.55, worldHeight * 0.42))
     ambientShield.rotation.set(0, 0, 0)
-    const heroProgress = markSlot ? THREE.MathUtils.smoothstep(window.scrollY, 0, height * 0.65) : 1
+    const heroProgress = heroBackdrop ? 0 : markSlot ? THREE.MathUtils.smoothstep(window.scrollY, 0, height * 0.65) : 1
     waveStrength.value = mix(waveStrength.value, mix(0.85, 0.12, heroProgress), ease)
 
     composition.value.set(

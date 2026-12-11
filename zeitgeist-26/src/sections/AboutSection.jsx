@@ -1,18 +1,5 @@
+import Logo from '../components/common/Logo/Logo.jsx'
 import styles from './AboutSection.module.css'
-
-const UniversityIcon = () => (
-  <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
-    <path d="M32 4 4 18v5h56v-5L32 4Zm0 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z" />
-    <path d="M8 26h48v4H8zM11 33h7v19h-7zM22.5 33h7v19h-7zM34.5 33h7v19h-7zM46 33h7v19h-7zM6 55h52v5H6z" />
-  </svg>
-)
-
-const CodeIcon = () => (
-  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="5" y="7" width="54" height="38" rx="6" />
-    <path d="M26 54h12M32 45v9M24 20l-6 6 6 6M40 20l6 6-6 6M35 17l-6 18" />
-  </svg>
-)
 
 const ORGS = [
   {
@@ -20,21 +7,21 @@ const ORGS = [
     name: 'JNTUK',
     full: 'Jawaharlal Nehru Technological University Kakinada',
     text: 'Fostering technical education, research and innovation.',
-    mark: <img src="/jntuk-logo.png" alt="JNTUK seal" width="281" height="316" />,
+    mark: <img src="/jntuk-logo.png" alt="JNTUK seal" width="250" height="254" />,
   },
   {
     eyebrow: 'The Institution',
     name: 'UCEK',
     full: 'University College of Engineering Kakinada (A)',
     text: 'A legacy of engineering education and academic excellence since 1946.',
-    mark: <UniversityIcon />,
+    mark: <img src="/jntuk-logo.png" alt="JNTUK seal" width="250" height="254" />,
   },
   {
     eyebrow: 'The Organizer',
     name: 'CSE',
     full: 'Department of Computer Science and Engineering',
     text: 'Inspiring technological innovation, creativity and student excellence.',
-    mark: <CodeIcon />,
+    mark: <Logo variant="mark" title="Zeitgeist'26" />,
   },
 ]
 
