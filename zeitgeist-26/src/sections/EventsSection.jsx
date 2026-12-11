@@ -1,12 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
+import { useOutletContext } from 'react-router-dom'
 import SectionHeader from '../components/common/SectionHeader.jsx'
 import EventCard from '../components/common/EventCard/EventCard.jsx'
 import { CATEGORIES, EVENTS } from '../data/events.js'
+import { SITE } from '../data/site.js'
 import styles from './blocks.module.css'
 
 function EventsSection() {
-  const [category, setCategory] = useState('all')
-  const [query, setQuery] = useState('')
+  const { eventFilters: { category, query }, setEventFilters } = useOutletContext()
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -18,15 +19,17 @@ function EventsSection() {
   }, [category, query])
 
   return (
-    <section className="section" id="events" aria-labelledby="events-title">
+    <section className="section" id="events" aria-labelledby="events-title" data-category={category}>
       <span className="ribbon-echo ribbon-echo--left" aria-hidden="true" />
-      <div className="container" data-reveal>
-        <SectionHeader
-          id="events-title"
-          eyebrow="Events & contests"
-          title="12 activities, one carnival"
-          lead="Technical events, contests, a flagship hackathon and Cultivo — find the ones that match your skills."
-        />
+      <div className="container">
+        <div data-reveal>
+          <SectionHeader
+            id="events-title"
+            eyebrow="Events & contests"
+            title="12 activities, one carnival"
+            lead={`Explore technical events, contests, the flagship hackathon and Cultivo across ${SITE.dates}.`}
+          />
+        </div>
 
         <div className={`${styles.filters} ${styles.mt}`} role="group" aria-label="Filter events">
           {CATEGORIES.map((c) => (
@@ -35,7 +38,7 @@ function EventsSection() {
               type="button"
               className={`${styles.filter} glass ${category === c.id ? styles.filterActive : ''}`}
               aria-pressed={category === c.id}
-              onClick={() => setCategory(c.id)}
+              onClick={() => setEventFilters((filters) => ({ ...filters, category: c.id }))}
             >
               {c.label}
             </button>
@@ -49,19 +52,25 @@ function EventsSection() {
             className={`${styles.search} glass`}
             placeholder="Search by event name"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(event) => {
+              const query = event.target.value
+              setEventFilters((filters) => ({ ...filters, query }))
+            }}
           />
         </div>
 
-        {filtered.length === 0 ? (
-          <p className={styles.empty}>No events match your search.</p>
-        ) : (
-          <div className="grid-3">
-            {filtered.map((event) => (
-              <EventCard key={event.slug} event={event} />
-            ))}
-          </div>
-        )}
+        <p className={styles.eventResults} role="status">
+          {filtered.length} {filtered.length === 1 ? 'activity' : 'activities'}
+        </p>
+        <div data-reveal>
+          {filtered.length === 0 ? (
+            <p className={styles.empty}>No events match your search.</p>
+          ) : (
+            <div key={category} className={`${styles.eventGrid} content-enter`}>
+              {filtered.map((event) => <EventCard key={event.slug} event={event} />)}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   )

@@ -28,6 +28,15 @@
   transform: translateY(-1px);
 }
 
+.profile {
+  display: inline-flex;
+  gap: 8px;
+  width: auto;
+  padding-inline: 12px;
+  border-radius: 999px;
+  font-size: .875rem;
+}
+
 .icon {
   width: var(--social-size, 18px);
   height: var(--social-size, 18px);

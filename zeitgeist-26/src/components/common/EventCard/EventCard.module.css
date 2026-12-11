@@ -1,273 +1,85 @@
 .card {
+  --event-accent: #72edff;
   display: flex;
   flex-direction: column;
+  gap: 20px;
+  padding: clamp(20px, 2vw, 26px);
+  border-radius: 17px;
   overflow: hidden;
-  border-radius: 22px;
-  padding: 14px 14px 22px;
-  transition:
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.35s ease,
-    box-shadow 0.45s ease;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
+.contest { --event-accent: #ff9df2; }
+.special { --event-accent: #c1a4ff; }
 
-/* cursor-following light (only visible on hover) */
 .spotlight {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    320px circle at var(--mx, 50%) var(--my, 0%),
-    color-mix(in srgb, var(--ui-neon-purple) 22%, transparent),
-    color-mix(in srgb, var(--glow-logo-cyan) 6%, transparent) 45%,
-    transparent 70%
-  );
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 0.35s ease;
+  background: radial-gradient(240px circle at var(--mx, 0) var(--my, 0),
+    color-mix(in srgb, var(--event-accent) 17%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity .25s ease;
 }
 
-.card > :not(.spotlight) {
-  position: relative;
-  z-index: 1;
-}
-
-/* artwork band: category-tinted light, no placeholder imagery */
-.art {
+.header {
   position: relative;
   display: grid;
-  place-items: center;
-  height: 140px;
-  margin-bottom: 18px;
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.artGlow {
-  position: absolute;
-  inset: 0;
-  transition:
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.5s ease;
-}
-
-.event .artGlow {
-  background:
-    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--ribbon-blue) 55%, transparent), transparent 60%),
-    radial-gradient(circle at 80% 90%, color-mix(in srgb, var(--ribbon-cyan) 30%, transparent), transparent 55%),
-    var(--bg-depth);
-}
-
-.contest .artGlow {
-  background:
-    radial-gradient(circle at 25% 25%, color-mix(in srgb, var(--ribbon-magenta) 50%, transparent), transparent 60%),
-    radial-gradient(circle at 85% 85%, color-mix(in srgb, var(--ribbon-pink) 28%, transparent), transparent 55%),
-    var(--bg-depth);
-}
-
-.special .artGlow {
-  background:
-    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--ribbon-purple) 60%, transparent), transparent 60%),
-    radial-gradient(circle at 80% 90%, color-mix(in srgb, var(--ribbon-cyan) 35%, transparent), transparent 55%),
-    var(--bg-depth);
-}
-
-.iconRing {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  color: var(--text-primary);
-  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--text-primary) 22%, transparent);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--text-primary) 25%, transparent),
-    0 0 30px color-mix(in srgb, var(--glow-logo-cyan) 25%, transparent);
-  backdrop-filter: blur(6px);
-  transition:
-    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.4s ease,
-    border-color 0.4s ease,
-    color 0.3s ease;
-}
-
-.category {
-  margin: 0 8px 6px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-accent);
-}
-
-.title {
-  margin: 0 8px;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text-primary);
-  transition: color 0.3s ease;
-}
-
-.desc {
-  flex: 1;
-  margin: 8px 8px 18px;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.link {
-  display: inline-flex;
+  grid-template-columns: 44px minmax(0, 1fr);
   align-items: center;
-  gap: 4px;
-  margin: 0 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-accent);
+  gap: 12px;
 }
-
-.arrow {
-  display: inline-block;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--event-accent) 38%, transparent);
+  color: var(--event-accent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--event-accent) 24%, transparent), #10082090);
+  box-shadow: inset 0 1px #ffffff25, 0 0 20px color-mix(in srgb, var(--event-accent) 12%, transparent);
 }
-
-.cover {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
+.category {
+  margin: 0 0 4px;
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--event-accent);
 }
-
-/* the link is stretched over the whole card; its positioning context is the card */
-.card > .link {
-  position: static;
+.title {
+  margin: 0;
+  color: var(--text-primary);
+  font: 700 clamp(1rem, 1.7vw, 1.3rem)/1.16 var(--font-display);
 }
-
-.link:focus-visible {
-  outline: none;
+.desc {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: .9rem;
+  line-height: 1.65;
 }
-
-.link:focus-visible .cover {
-  outline: 2px solid var(--glow-logo-cyan);
-  outline-offset: 2px;
+.link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 9px;
+  border-top: 1px solid color-mix(in srgb, var(--event-accent) 20%, transparent);
+  color: var(--event-accent);
+  font-size: .84rem;
+  font-weight: 600;
 }
-
-/* ---------- Hover / focus (pointer devices; keyboard focus everywhere) ---------- */
-
+.cover { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.arrow { transition: transform .2s ease; }
+.card:focus-within { outline: 2px solid var(--event-accent); outline-offset: 2px; }
+.card:focus-within .arrow { transform: translateX(3px); }
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
-    transform: translateY(-8px) scale(1.015);
-    border-color: color-mix(in srgb, var(--ui-neon-purple) 85%, transparent);
-    box-shadow:
-      var(--glass-highlight),
-      0 24px 50px -18px color-mix(in srgb, var(--glow-ui-purple) 85%, transparent),
-      0 0 0 1px color-mix(in srgb, var(--glow-logo-cyan) 18%, transparent),
-      0 0 40px -10px color-mix(in srgb, var(--glow-logo-cyan) 35%, transparent);
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--event-accent) 56%, transparent);
+    box-shadow: var(--glass-highlight), 0 14px 35px -20px var(--event-accent);
   }
-
-  .card:hover .spotlight {
-    opacity: 1;
-  }
-
-  .card:hover .artGlow {
-    transform: scale(1.12);
-    filter: brightness(1.3) saturate(1.15);
-  }
-
-  .card:hover .iconRing {
-    transform: scale(1.1) rotate(-6deg);
-    color: var(--text-accent);
-    border-color: color-mix(in srgb, var(--glow-logo-cyan) 60%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--text-primary) 35%, transparent),
-      0 0 46px color-mix(in srgb, var(--glow-logo-cyan) 55%, transparent);
-  }
-
-  .card:hover .title {
-    color: var(--text-accent);
-  }
-
-  .card:hover .arrow {
-    transform: translateX(6px);
-  }
-}
-
-/* keyboard users get the same emphasis */
-.card:focus-within {
-  border-color: color-mix(in srgb, var(--ui-neon-purple) 85%, transparent);
-  box-shadow:
-    var(--glass-highlight),
-    0 24px 50px -18px color-mix(in srgb, var(--glow-ui-purple) 85%, transparent);
-}
-
-.card:focus-within .arrow {
-  transform: translateX(6px);
-}
-
-/* touch: a quick press response instead of hover */
-.card:active {
-  transform: scale(0.985);
-}
-
-/* ---------- Phones: compact horizontal card (artwork beside the text) ---------- */
-
-@media (max-width: 640px) {
-  .card {
-    display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    grid-template-areas:
-      'art category'
-      'art title'
-      'art desc'
-      'art link';
-    column-gap: 16px;
-    align-content: start;
-    padding: 14px 16px 16px 14px;
-    border-radius: 20px;
-  }
-
-  .art {
-    grid-area: art;
-    align-self: start;
-    width: 76px;
-    height: 76px;
-    margin: 0;
-    border-radius: 16px;
-  }
-
-  .iconRing {
-    width: 48px;
-    height: 48px;
-  }
-
-  .iconRing svg {
-    width: 24px;
-    height: 24px;
-  }
-
-  .category {
-    grid-area: category;
-    margin: 2px 0 4px;
-  }
-
-  .title {
-    grid-area: title;
-    margin: 0;
-    font-size: 19px;
-  }
-
-  .desc {
-    grid-area: desc;
-    margin: 6px 0 10px;
-    font-size: 14px;
-    line-height: 1.55;
-  }
-
-  .link {
-    grid-area: link;
-    margin: 0;
-  }
+  .card:hover .spotlight { opacity: 1; }
+  .card:hover .arrow { transform: translateX(3px); }
 }

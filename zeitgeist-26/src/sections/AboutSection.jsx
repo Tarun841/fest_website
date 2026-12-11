@@ -1,56 +1,68 @@
-import SectionHeader from '../components/common/SectionHeader.jsx'
-import Button from '../components/common/Button/Button.jsx'
-import styles from './blocks.module.css'
+import Logo from '../components/common/Logo/Logo.jsx'
+import styles from './AboutSection.module.css'
 
-// Institution copy is general and should be replaced with the committee's
-// approved text. No stock photos are used to depict the institutions.
-const INSTITUTIONS = [
+const ORGS = [
   {
-    title: 'JNTUK',
-    text: 'Jawaharlal Nehru Technological University Kakinada is a public state university in Kakinada, Andhra Pradesh, offering programmes in engineering, technology, pharmacy and management.',
+    eyebrow: 'The University',
+    name: 'JNTUK',
+    full: 'Jawaharlal Nehru Technological University Kakinada',
+    text: 'Fostering technical education, research and innovation.',
+    mark: <img src="/jntuk-logo.png" alt="JNTUK seal" width="250" height="254" />,
   },
   {
-    title: 'UCEK',
-    text: 'University College of Engineering Kakinada is the constituent engineering college of JNTUK and one of the oldest engineering institutions in Andhra Pradesh.',
+    eyebrow: 'The Institution',
+    name: 'UCEK',
+    full: 'University College of Engineering Kakinada (A)',
+    text: 'A legacy of engineering education and academic excellence since 1946.',
+    mark: <img src="/jntuk-logo.png" alt="JNTUK seal" width="250" height="254" />,
   },
   {
-    title: 'Department of CSE',
-    text: 'The Department of Computer Science and Engineering connects classroom learning with real-world practice. Zeitgeist is its flagship national-level technical carnival.',
+    eyebrow: 'The Organizer',
+    name: 'CSE',
+    full: 'Department of Computer Science and Engineering',
+    text: 'Inspiring technological innovation, creativity and student excellence.',
+    mark: <Logo variant="mark" title="Zeitgeist'26" />,
   },
 ]
 
-const OBJECTIVES = ['Learning', 'Creativity', 'Innovation', 'Collaboration']
-
 function AboutSection() {
   return (
-    <section className="section" id="about" aria-labelledby="about-title">
-      <span className="ribbon-echo ribbon-echo--right" aria-hidden="true" />
-      <div className={`container ${styles.split}`} data-reveal>
-        <div>
-          <SectionHeader
-            id="about-title"
-            eyebrow="About Zeitgeist"
-            title="A decade of technical excellence"
-            lead="Zeitgeist is a national-level technical carnival organised by the Department of CSE, UCEK, JNTUK. For a decade it has fostered innovation and technical excellence — bringing together emerging technologies, engaging workshops, competitions and recreational activities to inspire learning, creativity and collaboration."
-          />
-          <ul className={styles.tags} aria-label="Objectives">
-            {OBJECTIVES.map((o) => (
-              <li key={o} className="glass">
-                {o}
-              </li>
-            ))}
-          </ul>
-          <div className="actions">
-            <Button to="/#events" variant="outline">
-              Explore the events
-            </Button>
+    <section className={styles.about} id="about" aria-labelledby="about-title">
+      <div className="container">
+        {/* each data-reveal group slides its children up in turn when it scrolls into view (useReveal) */}
+        <div data-reveal>
+          <p className={`${styles.eyebrow} ${styles.rise}`}>
+            The Fest<span className={styles.grow} aria-hidden="true" />
+          </p>
+          <div className={styles.intro}>
+            <h2 id="about-title" className={styles.rise} style={{ '--i': 1 }}>About<br />Zeitgeist.</h2>
+            <span className={`${styles.divider} ${styles.rise}`} style={{ '--i': 2 }} aria-hidden="true" />
+            <div className={styles.copy}>
+              <p className={styles.rise} style={{ '--i': 2 }}>
+                Zeitgeist is a National-Level Technical Carnival organized by the Department of
+                Computer Science and Engineering, UCEK, JNTUK.
+              </p>
+              <p className={styles.rise} style={{ '--i': 3 }}>
+                A platform for technology, creativity and innovation, bringing students together to
+                learn, compete and collaborate.
+              </p>
+            </div>
           </div>
+          <hr className={`${styles.rule} ${styles.grow}`} style={{ '--i': 3 }} />
         </div>
-        <div className={styles.stack}>
-          {INSTITUTIONS.map((item) => (
-            <article key={item.title} className="card glass">
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
+
+        <div className={styles.orgs} data-reveal>
+          {ORGS.map(({ eyebrow, name, full, text, mark }, i) => (
+            <article key={name} className={`${styles.org} ${styles.rise}`} style={{ '--i': i * 1.5 }}>
+              <p className={styles.eyebrow}>{eyebrow}</p>
+              <div className={styles.brand}>
+                <span className={styles.mark}>{mark}</span>
+                <div>
+                  <h3>{name}</h3>
+                  <p className={styles.full}>{full}</p>
+                </div>
+              </div>
+              <p className={styles.text}>{text}</p>
             </article>
           ))}
         </div>

@@ -1,0 +1,132 @@
+:root {
+  --glass-fill: linear-gradient(145deg, #b9dbff0d, #7b2cff08 56%, #a100ff0a);
+  --glass-tint: #150b31ef;
+  --glass-tint-strong: #130922f5;
+  --glass-border: #c4abff30;
+  --glass-highlight: inset 0 1px #e3f0ff26;
+  --glass-shadow: 0 20px 52px -27px #00071ded;
+  --glass-rim: linear-gradient(135deg, #84edff30, transparent 36%, transparent 65%, #d946ff30);
+  --glass-blur: blur(13px) saturate(128%);
+  --button-primary-bg: #dda6ff;
+  --button-primary-text: #08162b;
+  --nav-underline: #d946ff;
+}
+
+.festival-home { position: relative; isolation: isolate; }
+/* a section on its own page: clear the fixed navbar, fill at least one screen */
+.festival-page { min-height: 100svh; padding-top: 76px; }
+.festival-home .ribbon-echo { display: none; }
+
+.festival-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  color: #f7edff;
+  background: radial-gradient(ellipse at 50% 42%, #29134d, #0a0318 68%);
+}
+
+/* Page changes run as a view transition, and its animating page layer is drawn above
+   everything else. The splash gets its own layer (drawn above the page, not animated)
+   so the page never shows over it, e.g. when /launch hands over to the home page. */
+.festival-intro { view-transition-name: festival-intro; }
+::view-transition-group(festival-intro),
+::view-transition-old(festival-intro),
+::view-transition-new(festival-intro) { animation: none; }
+
+.festival-intro[data-phase='leaving'] {
+  pointer-events: none;
+  animation: festival-intro-exit 570ms cubic-bezier(.76, 0, .24, 1) forwards;
+}
+
+.festival-intro__brand {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  font: 700 clamp(1.4rem, 5vw, 2.3rem)/1 var(--font-display);
+  letter-spacing: .06em;
+  animation: festival-intro-brand 480ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.festival-intro__brand svg {
+  width: clamp(80px, 24vw, 135px);
+  height: auto;
+}
+
+.festival-intro__track {
+  width: min(170px, 55vw);
+  height: 2px;
+  overflow: hidden;
+  background: #9673cb44;
+}
+
+.festival-intro__track::after {
+  content: '';
+  display: block;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #84efff, #e487ff);
+  animation: festival-intro-progress 950ms ease-in-out infinite;
+}
+
+@keyframes festival-intro-brand {
+  from { opacity: 0; transform: translateY(12px) scale(.94); }
+}
+
+@keyframes festival-intro-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(210%); }
+}
+
+@keyframes festival-intro-exit {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 0 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festival-intro { visibility: hidden; }
+}
+
+.scene-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 85% 47%, #0730a35c, transparent 48%),
+    radial-gradient(ellipse at 66% 18%, #6500ff50, transparent 49%),
+    radial-gradient(ellipse at 38% 92%, #a100ff52, transparent 55%),
+    #0a0318;
+}
+.scene-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 42% 18% at 69% 69%, #0080f07a, transparent 75%),
+    radial-gradient(ellipse 45% 20% at 40% 85%, #6500ff6b, transparent 76%),
+    radial-gradient(ellipse 30% 15% at 13% 76%, #00e5ff42, transparent 77%),
+    radial-gradient(ellipse 35% 16% at 88% 83%, #d946ff55, transparent 79%);
+}
+[data-scene-ready] .scene-backdrop::before { opacity: 0; }
+.scene-canvas, .scene-canvas canvas { display: block; width: 100%; height: 100%; }
+@media (min-width: 761px) {
+  .scene-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 56% 42% at 19% 47%, #0a0318d9, transparent);
+  }
+}
+
+.chapter-label {
+  margin: 0;
+  color: #b5d5ff;
+  font: .875rem/1.45 ui-monospace, Consolas, monospace;
+  letter-spacing: .115em;
+  text-transform: uppercase;
+}
+.festival-home .section > .container { position: relative; }
+.festival-home .heading { letter-spacing: -.035em; }
+.festival-home .eyebrow { font-family: ui-monospace, Consolas, monospace; }

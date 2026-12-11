@@ -3,48 +3,71 @@
 .header {
   position: fixed;
   z-index: 100;
-  top: 12px;
-  left: 12px;
-  right: 12px;
+  top: 10px;
+  left: 10px;
+  right: 10px;
 }
 
 .nav {
+  --glass-fill: linear-gradient(110deg, #17cdef28, transparent 33%, #200a3910 64%, #eb58d92d);
+  --glass-tint: #100822ce;
+  --glass-border: #c0a2ff42;
+  --glass-rim: linear-gradient(110deg, #71ebffd4, #aa80ff18 44%, #f170edac);
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 56px;
-  padding: 0 8px 0 16px;
+  height: 49px;
+  padding: 0 4px 0 12px;
   /* surface comes from the shared .glass utility (styles/glass.css) */
   border-radius: 999px;
   transition:
     background-color 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 /* scrolled: same glass, denser tint so content beneath can't show through */
 .scrolled {
-  background: var(--glass-fill), var(--surface-dark);
+  background: var(--glass-fill), #0f061deb;
   box-shadow:
     var(--glass-highlight),
-    0 10px 30px -10px color-mix(in srgb, var(--bg-primary) 95%, transparent);
+    0 12px 38px -14px #070116,
+    0 0 24px -15px #a148ff;
 }
+.navGroup { display: contents; }
+.navGroup::before { display: none; }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   flex-shrink: 0;
 }
 
 .brandMark {
-  width: 33px;
+  width: 28px;
+  transition: transform .32s cubic-bezier(.2,.8,.2,1), filter .32s ease;
+}
+.brand:is(:hover, :focus-visible) .brandMark { transform: translateY(-1px) rotate(-8deg); filter: brightness(1.2); }
+.nav :is(.cta, .mobileCta) {
+  background: linear-gradient(110deg, #8df4ff, #c2c8ff 38%, #edacff 61%, #99f1ff 95%);
+  background-size: 180% 100%;
+  background-position: 0% center;
+  color: #130820;
+  box-shadow: inset 0 1px #ffffff85, 0 0 18px -7px #80ddff;
+  transition: box-shadow .25s ease, transform .25s ease, background-position .35s ease;
+}
+.nav :is(.cta, .mobileCta):is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  background-position: 100% center;
+  box-shadow: inset 0 1px #ffffffa0, 0 7px 22px -6px #ac6fff;
 }
 
 .brandName {
   font-family: var(--font-brand);
   font-weight: 400;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1;
   letter-spacing: -0.09em;
   color: var(--text-primary);
@@ -58,9 +81,9 @@
 }
 
 .mobileCta {
-  height: 36px;
-  padding: 0 16px;
-  font-size: 13.5px;
+  height: 34px;
+  padding: 0 13px;
+  font-size: 13px;
 }
 
 .toggle {
@@ -68,18 +91,23 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   width: 42px;
   height: 42px;
   padding: 0;
-  border: 0;
+  border: 1px solid #cad9ff24;
   border-radius: 50%;
-  background: transparent;
+  background: #958cff16;
   cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+.toggle:is(:hover, :focus-visible, [aria-expanded='true']) {
+  background: #c39fff2d;
+  border-color: #c8abff78;
 }
 
 .toggle span {
-  width: 22px;
+  width: 17px;
   height: 2px;
   border-radius: 2px;
   background: var(--text-primary);
@@ -89,7 +117,7 @@
 }
 
 .toggleOpen span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(6px) rotate(45deg);
 }
 
 .toggleOpen span:nth-child(2) {
@@ -97,7 +125,7 @@
 }
 
 .toggleOpen span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 .menu {
@@ -116,22 +144,21 @@
      page and Chromium composites it see-through. */
   border: 1px solid var(--glass-border);
   border-radius: 24px;
-  background: var(--glass-fill), var(--glass-tint-strong);
+  background: radial-gradient(ellipse at 85% 0%, #773c9b49, transparent 60%), var(--glass-tint-strong);
   box-shadow: var(--glass-highlight), var(--glass-shadow);
-  /* shown only on interaction: no transition that could replay on resize */
-  display: none;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-7px) scale(.985);
+  transform-origin: top center;
+  transition: opacity .18s ease, transform .26s cubic-bezier(.22,1,.36,1), visibility .18s;
 }
 
 .menuOpen {
-  display: flex;
-  animation: menu-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes menu-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
 }
 
 .links {
@@ -207,9 +234,8 @@
   transition: transform 0.2s ease;
 }
 
-.cta {
-  height: 44px;
-  font-size: 14px;
+.nav > .cta {
+  display: none;
 }
 
 /* small phones: tighten so brand, Register and menu never touch */
@@ -250,34 +276,50 @@
   }
 }
 
-/* ---------- Desktop (>= 1100px): reference layout, in design pixels (--s).
-   Below 1100px the tablet/mobile layout is used: the full menu can't fit
-   at a readable size on narrower screens. ---------- */
-
 @media (min-width: 1100px) {
   .header {
-    top: calc(6 * var(--s));
-    left: calc(39 * var(--s));
-    right: calc(30 * var(--s));
+    top: 12px;
+    inset-inline: 0;
+    width: min(880px, 100% - 48px);
+    margin-inline: auto;
   }
 
   .nav {
-    height: calc(47 * var(--s));
-    padding: 0 calc(13 * var(--s)) 0 calc(24 * var(--s));
+    height: 47px;
+    gap: 14px;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
+  .nav::before { display: none; }
+  .navGroup {
+    display: flex;
+    flex: 1;
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-radius: 999px;
+    padding-inline: 14px 9px;
+  }
+  .navGroup::before { display: block; }
+  .scrolled .navGroup { background: var(--glass-fill), #0f061deb; }
 
   .brand {
-    gap: calc(7 * var(--s));
+    gap: 8px;
   }
 
   .brandMark {
-    width: calc(34.3 * var(--s));
+    width: 28px;
   }
 
   .brandName {
     position: relative;
-    top: calc(2 * var(--s));
-    font-size: calc(15.4 * var(--s));
+    top: 1px;
+    font-size: 14px;
     letter-spacing: -0.06em;
   }
 
@@ -290,7 +332,7 @@
     flex-direction: row;
     align-items: center;
     align-self: stretch;
-    gap: calc(26 * var(--s));
+    gap: 14px;
     max-height: none;
     overflow: visible;
     padding: 0;
@@ -299,13 +341,37 @@
     display: flex;
     background: none;
     box-shadow: none;
-    animation: none;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
   }
 
   .links {
+    position: relative;
     flex-direction: row;
     align-self: stretch;
-    gap: calc(12 * var(--s));
+    gap: 2px;
+    isolation: isolate;
+  }
+  .links::after {
+    content: '';
+    position: absolute;
+    bottom: 7px;
+    left: 0;
+    width: var(--indicator-width, 0px);
+    height: calc(100% - 14px);
+    border-radius: 99px;
+    background:
+      linear-gradient(90deg, #75efff, #cf8bff) center bottom / 52% 1px no-repeat,
+      linear-gradient(135deg, #70ddff32, #c588ff38);
+    box-shadow: inset 0 0 0 1px #cab5ff48, 0 0 16px -6px #c686ff;
+    z-index: -1;
+    opacity: var(--indicator-opacity, 0);
+    transform: translateX(var(--indicator-x, 0px));
+    transition: transform .34s cubic-bezier(.22,1,.36,1), width .34s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+    pointer-events: none;
   }
 
   .item {
@@ -314,9 +380,9 @@
 
   .link {
     width: auto;
-    padding: 0 calc(8 * var(--s));
+    padding: 0 12px;
     border-radius: 0;
-    font-size: max(calc(10.2 * var(--s)), 13px);
+    font-size: 13px;
     font-weight: 500;
   }
 
@@ -324,7 +390,7 @@
   .link::before {
     content: '';
     position: absolute;
-    inset: calc(10 * var(--s)) 0;
+    inset: 7px 0;
     z-index: -1;
     border-radius: 999px;
     background: var(--glass-hover);
@@ -337,25 +403,13 @@
     background: none;
   }
 
-  .link:hover::before {
-    opacity: 1;
-  }
+  .link:focus-visible::before { opacity: .8; }
 
   .active {
     background: none;
   }
 
-  .active::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: calc(-1 * var(--s));
-    height: calc(3 * var(--s));
-    border-radius: calc(3 * var(--s)) calc(3 * var(--s)) 0 0;
-    background: var(--nav-underline);
-    box-shadow: 0 0 calc(8 * var(--s)) var(--nav-underline);
-  }
+  .active { color: white; }
 
   /* More dropdown */
   .moreItem {
@@ -373,7 +427,7 @@
   .more {
     position: absolute;
     top: calc(100% + 12px);
-    right: calc(-40 * var(--s));
+    right: -10px;
     min-width: 210px;
     margin: 0;
     padding: 8px;
@@ -381,12 +435,19 @@
     border-radius: 18px;
     background: var(--glass-fill), var(--glass-tint-strong);
     box-shadow: var(--glass-highlight), var(--glass-shadow);
-    display: none;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px) scale(.98);
+    transform-origin: top right;
+    transition: opacity .18s ease, transform .25s cubic-bezier(.22,1,.36,1), visibility .18s;
   }
 
   .moreOpen {
-    display: block;
-    animation: menu-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
   }
 
   .moreLink {
@@ -395,10 +456,11 @@
     white-space: nowrap;
   }
 
-  .cta {
-    width: calc(109 * var(--s));
-    height: calc(28 * var(--s));
-    padding: 0;
-    font-size: max(calc(10.6 * var(--s)), 13px);
+  .nav > .cta {
+    display: inline-flex;
+    min-width: 112px;
+    height: 39px;
+    padding: 0 15px;
+    font-size: 13px;
   }
 }

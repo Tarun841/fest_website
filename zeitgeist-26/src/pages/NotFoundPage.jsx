@@ -11,7 +11,7 @@ function NotFoundPage() {
       lead="The page you are looking for doesn’t exist or has moved."
     >
       <Button to="/">Back to home</Button>
-      <Button to="/#events" variant="outline">
+      <Button to="/events" variant="outline">
         Explore Events
       </Button>
     </PageHeader>

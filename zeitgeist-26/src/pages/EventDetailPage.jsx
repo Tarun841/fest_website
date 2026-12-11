@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import PageHeader from '../components/common/PageHeader/PageHeader.jsx'
 import QuickFacts from '../components/common/QuickFacts/QuickFacts.jsx'
 import Notice from '../components/common/Notice.jsx'
@@ -14,6 +14,8 @@ import styles from '../sections/blocks.module.css'
 /** One reusable template for every regular event and contest. */
 function EventDetailPage() {
   const { slug } = useParams()
+  const { state } = useLocation()
+  const navigate = useNavigate()
   const event = getEvent(slug)
   usePageMeta(event?.title ?? 'Event not found', event?.description)
 
@@ -23,16 +25,20 @@ function EventDetailPage() {
 
   const f = event.facts
   return (
-    <>
+    <div className="event-detail">
       <PageHeader eyebrow={CATEGORY_LABEL[event.category]} title={event.title} lead={event.pitch}>
         <RegisterButton url={event.registrationUrl} />
-        <Button to="/#events" variant="outline">
+        <Button to="/events" variant="outline" onClick={(click) => {
+          if (!state?.fromEvents || click.button !== 0 || click.metaKey || click.ctrlKey || click.shiftKey || click.altKey) return
+          click.preventDefault()
+          navigate(-1)
+        }}>
           ← All events
         </Button>
       </PageHeader>
 
       <section className="section section--tight" aria-labelledby="facts">
-        <div className="container">
+        <div className="container" data-reveal>
           <h2 id="facts" className={styles.blockTitle}>
             Quick facts
           </h2>
@@ -51,7 +57,7 @@ function EventDetailPage() {
 
       <section className="section">
         <div className={`container ${styles.split}`}>
-          <div className={styles.stack}>
+          <div className={styles.stack} data-reveal>
             <article className="card glass">
               <h3>About the event</h3>
               <p>{event.about}</p>
@@ -72,7 +78,7 @@ function EventDetailPage() {
             </article>
           </div>
 
-          <div className={styles.stack}>
+          <div className={styles.stack} data-reveal>
             <article className="card glass">
               <h3>Rounds & format</h3>
               <ul className="list">
@@ -108,7 +114,7 @@ function EventDetailPage() {
       </section>
 
       <section className="section section--tight">
-        <div className={`container ${styles.split}`}>
+        <div className={`container ${styles.split}`} data-reveal>
           <Notice title="Coordinators">
             Event coordinators will be announced soon. Until then, write to{' '}
             <a className={styles.link} href={`mailto:${SITE.email}`}>
@@ -127,7 +133,7 @@ function EventDetailPage() {
           </CtaBanner>
         </div>
       </section>
-    </>
+    </div>
   )
 }
 

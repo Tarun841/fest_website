@@ -1,44 +1,39 @@
 import SectionHeader from '../components/common/SectionHeader.jsx'
 import ProfileCard from '../components/common/ProfileCard/ProfileCard.jsx'
 import Button from '../components/common/Button/Button.jsx'
+import Sponsor from '../components/common/Sponsor/Sponsor.jsx'
 import { TEAM_GROUPS } from '../data/team.js'
 import { SITE } from '../data/site.js'
 import styles from './blocks.module.css'
 
-// Confirmed sponsors only (with permission): [{ name, logo, url, tier }]
-const SPONSORS = []
-
-/** Team + Sponsors side by side, each with its own anchor. */
 function PeopleSection() {
   const subject = encodeURIComponent('Sponsorship enquiry — ZEITGEIST’26')
   return (
-    <section className="section" aria-label="Team and sponsors">
-      <span className="ribbon-echo ribbon-echo--right" aria-hidden="true" />
-      <div className={`container ${styles.split}`} data-reveal>
-        <div id="team" className={styles.column}>
-          <SectionHeader eyebrow="Team" title="Meet the organisers" />
-          <div className={styles.stack}>
-            {TEAM_GROUPS.flatMap((group) =>
-              group.members.map((m) => <ProfileCard key={m.name} name={m.name} role={m.role} photo={m.photo} />),
-            )}
-          </div>
-          <p className="note">Student coordinators and event teams will be listed once confirmed.</p>
-        </div>
-
-        <div id="sponsors" className={styles.column}>
-          <SectionHeader eyebrow="Sponsors & partners" title="Partner with Zeitgeist" />
-          {SPONSORS.length === 0 && (
-            <article className="card glass">
-              <p>
-                Reach students from engineering colleges across the country, meet skilled participants in coding,
-                design and problem solving, and gain visibility across the fest and our channels.
-              </p>
-              <div className="actions">
-                <Button href={`mailto:${SITE.email}?subject=${subject}`}>Become a sponsor</Button>
+    <section className="section" id="team" aria-labelledby="team-title">
+      <div className="container" data-reveal>
+        <div className={styles.column}>
+          <SectionHeader id="team-title" eyebrow="The people behind the fest" title="Meet the organisers" />
+          {TEAM_GROUPS.map((group) => (
+            <div key={group.id} className={styles.teamGroup}>
+              {group.showTitle && <h3 className={`eyebrow ${styles.teamGroupTitle}`}>{group.title}</h3>}
+              <div className={styles.teamGrid}>
+                {group.members.map((member) => (
+                  <ProfileCard key={member.name} name={member.name} role={member.role} photo={member.photo} />
+                ))}
               </div>
-            </article>
-          )}
+            </div>
+          ))}
         </div>
+        <div id="sponsors" className={`card glass ${styles.sponsorStrip}`}>
+          <Sponsor variant="card" />
+        </div>
+        <article className={`card glass ${styles.sponsorBanner}`}>
+          <div>
+            <h3>Partner with Zeitgeist</h3>
+            <p>Connect with students building, coding and creating. Support the next generation of computer science talent.</p>
+          </div>
+          <Button href={`mailto:${SITE.email}?subject=${subject}`}>Become a sponsor</Button>
+        </article>
       </div>
     </section>
   )

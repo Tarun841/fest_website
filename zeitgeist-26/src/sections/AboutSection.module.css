@@ -1,0 +1,130 @@
+.about {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+.about[id] { scroll-margin-top: 64px; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0;
+  color: #a2f3ff;
+  font: 700 clamp(.72rem, min(1vw, 1.7vh), .95rem)/1.3 ui-monospace, Consolas, monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.eyebrow .grow { flex: 1; height: 1px; background: #ffffff55; }
+
+/* ---------- the fest ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) 1px minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 64px);
+  margin-top: clamp(14px, 4vh, 44px);
+}
+.intro h2 {
+  margin: 0;
+  color: #fff;
+  font: 700 clamp(2.1rem, min(4.6vw, 8.5vh), 4.25rem)/.95 var(--font-display);
+  letter-spacing: -.035em;
+}
+.divider { align-self: stretch; background: #ffffff66; }
+.copy p {
+  margin: 0;
+  color: #ece8f8;
+  font-size: clamp(.92rem, min(1.25vw, 2.2vh), 1.2rem);
+  line-height: 1.65;
+}
+.copy p + p { margin-top: 1em; }
+
+.rule {
+  margin: clamp(16px, 4.5vh, 56px) 0 clamp(14px, 4vh, 48px);
+  border: 0;
+  height: 1px;
+  background: #ffffff55;
+}
+
+/* ---------- university · institution · organizer ---------- */
+.orgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.org { padding-inline: clamp(18px, 2.6vw, 48px); }
+.org:first-child { padding-left: 0; }
+.org:last-child { padding-right: 0; }
+.org + .org { border-left: 1px solid #ffffff55; }
+.org .eyebrow { font-size: clamp(.66rem, min(.85vw, 1.5vh), .82rem); letter-spacing: .2em; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 22px);
+  margin-top: clamp(10px, 2.6vh, 28px);
+}
+.mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, min(4.6vw, 8.5vh), 80px);
+  aspect-ratio: 1;
+  padding-right: clamp(14px, 1.6vw, 22px);
+  border-right: 1px solid #ffffffaa;
+  box-sizing: content-box;
+  color: #fff;
+}
+.mark img, .mark svg { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+.mark svg { width: 88%; }
+.brand h3 {
+  margin: 0;
+  color: #fff;
+  font: 700 clamp(1.5rem, min(2.7vw, 5vh), 2.6rem)/1 var(--font-display);
+  letter-spacing: -.02em;
+}
+.full {
+  margin: 8px 0 0;
+  color: #f1ecff;
+  font-size: clamp(.8rem, min(1.05vw, 1.9vh), 1rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.text {
+  margin: clamp(10px, 2.8vh, 30px) 0 0;
+  color: #e1dbef;
+  font-size: clamp(.85rem, min(1.05vw, 2vh), 1.05rem);
+  line-height: 1.45;
+}
+
+/* ---------- slide-up arrival ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* the groups themselves stay put; their children do the moving */
+  .about :global(.reveal-ready) { opacity: 1; transform: none; transition: none; }
+
+  .rise, .grow {
+    --d: calc(var(--i, 0) * 40ms);
+    transition:
+      transform 400ms cubic-bezier(.22, 1, .36, 1) var(--d);
+  }
+  .grow { transform-origin: left; }
+  .eyebrow .grow { --d: 80ms; }
+
+  :global(.reveal-ready):not(:global(.is-revealed)) .rise {
+    transform: translateY(10px);
+  }
+  :global(.reveal-ready):not(:global(.is-revealed)) .grow { transform: scaleX(0); }
+}
+
+@media (max-width: 860px) {
+  .about { padding-block: 48px 32px; }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+  .intro h2 { font-size: clamp(2rem, 10vw, 3rem); }
+  .divider { display: none; }
+  .copy p { font-size: .95rem; line-height: 1.65; }
+  .copy p + p { margin-top: .55em; }
+  .rule { margin: 16px 0 14px; }
+  .orgs { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .org, .org:first-child, .org:last-child { padding-inline: 0; }
+  .org + .org { border-left: 0; border-top: 1px solid #ffffff25; padding-top: 24px; }
+  .brand { margin-top: 8px; gap: 12px; }
+  .mark { width: 44px; padding-right: 12px; }
+  .brand h3 { font-size: 1.45rem; }
+  .full { margin-top: 6px; font-size: .85rem; line-height: 1.5; }
+  .text { margin-top: 12px; font-size: .9rem; line-height: 1.6; }
+}

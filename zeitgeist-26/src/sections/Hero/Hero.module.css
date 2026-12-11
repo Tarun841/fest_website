@@ -1,322 +1,90 @@
-/*
- * Hero background = two layers extracted from the reference design:
- *   hero-bg.webp           ambient purple/black background
- *   hero-ribbon-*.webp     3D ribbon, AI-upscaled 2x/4x, composited with
- *                          `screen` so it can move on its own (a still frame
- *                          reproduces the reference).
- * Everything else is live HTML/SVG.
- */
-
-/* ---------- Mobile / tablet first ---------- */
-
-.hero {
+﻿.hero {
+  min-height: min(900px, 100svh);
+  width: min(1180px, 100% - 40px);
+  margin-inline: auto;
   position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-content: center;
   align-items: center;
-  gap: 28px;
-  /* phones/tablets: sized by content (no forced full-screen blank space) */
-  padding: 100px 16px 28px;
-  overflow: hidden;
-  /* transparent: the site-wide atmosphere shows through below the artwork */
-  background: transparent;
-  text-align: center;
+  gap: 48px 24px;
+  padding-block: 140px 72px;
 }
-
-.backdrop,
-.ribbon {
-  position: absolute;
-  inset: 0;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: 42% center;
-}
-
-/* fade the hero artwork into the page instead of ending on a hard edge */
-.backdrop {
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-}
-
-.backdrop {
-  z-index: -1;
-  background-image: url('../../assets/images/hero-bg.webp');
-}
-
-.ribbon {
-  background-image: url('../../assets/images/hero-ribbon-1990.webp');
-  background-image: image-set(
-    url('../../assets/images/hero-ribbon-1990.webp') 1x,
-    url('../../assets/images/hero-ribbon-3980.webp') 2x
-  );
-  mix-blend-mode: screen;
-  transform-origin: 45% 100%;
-  animation: ribbon-flow 9s ease-in-out infinite alternate;
-  will-change: transform, filter;
-}
-
-/* Subtle movement + light pulse. Scale stays >= 1 and is anchored at the
-   bottom edge, so no layer edge is ever revealed. */
-@keyframes ribbon-flow {
-  0% {
-    transform: scale(1);
-    filter: brightness(1) saturate(1);
-  }
-  100% {
-    transform: scale(1.025);
-    filter: brightness(1.1) saturate(1.06);
-  }
-}
-
-/* Mobile only: the ribbon sits behind the text, so darken it for legibility */
-.backdrop::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 85% 45% at 50% 58%,
-    color-mix(in srgb, var(--bg-primary) 62%, transparent),
-    transparent 75%
-  );
-}
-
-.content,
-.logoWrap {
-  position: relative;
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.45em;
+.content { position: relative; z-index: 1; }
+.organiser {
+  margin: 0 0 24px;
+  color: #a5deef;
+  font: 500 clamp(.7rem, 1vw, .85rem)/1.6 ui-monospace, Consolas, monospace;
+  letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--text-primary);
 }
-
-.eyebrowLine {
-  width: 48px;
-  height: 1px;
-  background: var(--text-muted);
+.content h1 {
+  margin: 0;
+  font: 700 clamp(2.6rem, 6.1vw, 5.75rem)/1 var(--font-display);
+  letter-spacing: -.065em;
 }
-
-.title {
-  display: inline-block;
-  margin: 18px 0 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(38px, 12vw, 60px);
-  line-height: 1;
-  letter-spacing: 0.06em;
-  color: var(--text-primary);
-  /* Play has no italic: slant it like the reference */
-  transform: skewX(var(--display-slant));
-  transform-origin: 0 100%;
-  text-shadow:
-    0 0 0.05em color-mix(in srgb, var(--text-primary) 40%, transparent),
-    0 0 0.3em color-mix(in srgb, var(--glow-ui-purple) 65%, transparent);
+.content h1 span { color: var(--logo-bright-cyan); }
+.tagline { color: #e1dbef; font-size: clamp(.95rem, 1.5vw, 1.2rem); margin: 20px 0 0; }
+.pitch { margin: 8px 0 0; color: #b2a8ca; font-size: 1rem; }
+.dates { color: #c2ddff; font-size: 1.1rem; font-weight: 600; margin: 28px 0 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.actions a { min-height: 46px; padding-inline: 22px; }
+.timer { margin-top: 32px; max-width: 410px; }
+.emblem {
+  --shield-width: min(29vw, 370px);
+  position: relative;
+  display: grid;
+  justify-items: center;
 }
-
-.tagline {
-  margin: 14px 0 0;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 0.06em;
-  color: var(--text-primary);
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 24px;
-}
-
-.button {
-  height: 46px;
-  padding: 0 26px;
-  font-size: 15px;
-}
-
-.socials {
-  --social-size: 18px;
-  --social-chip: 42px;
-  --social-gap: 12px;
-  margin-top: 32px;
-}
-
-/* date + venue: key facts, so they get a brighter, cyan-edged treatment */
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 22px 0 0;
+.logoWrap { width: var(--shield-width); aspect-ratio: 770 / 694; }
+.logoWrap svg { width: 100%; height: auto; }
+:global([data-scene-ready]) .logoWrap svg { visibility: hidden; }
+.shieldHandle {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: var(--shield-width);
+  aspect-ratio: 770 / 694; /* covers only the shield, not the sponsor below it */
+  margin-inline: auto;
   padding: 0;
-  list-style: none;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
 }
-
-.chip {
-  display: inline-flex;
+:global([data-scene-ready]) .shieldHandle { display: block; }
+.shieldHandle:active { cursor: grabbing; }
+.sponsor { margin-top: clamp(14px, 2vw, 24px); }
+.scroll {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: flex;
   align-items: center;
-  gap: 9px;
-  height: 38px;
-  padding: 0 18px;
-  border-radius: 999px;
-  border-color: color-mix(in srgb, var(--glow-logo-cyan) 32%, transparent);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--text-primary);
-  box-shadow:
-    var(--glass-highlight),
-    0 0 18px -6px color-mix(in srgb, var(--glow-logo-cyan) 45%, transparent);
+  gap: 12px;
+  min-height: 44px;
+  color: #d9d1eb;
+  font-size: .8rem;
 }
-
-.chip svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: var(--text-accent);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.scroll span { width: 8px; height: 8px; border: solid #84efff; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); }
+.scroll:hover { color: #a2f3ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .content, .emblem { animation: hero-rise 650ms ease-out both; }
+  :global([data-intro-loading]) .content, :global([data-intro-loading]) .emblem { animation: none; }
 }
-
-.logoWrap {
-  order: -1;
-}
-
-.logo {
-  width: min(64vw, 260px);
-}
-
-/* ---------- Desktop (>= 1100px): reference layout, in design pixels (--s).
-   Below that the centred tablet/mobile layout keeps text at readable sizes. ---------- */
-
-@media (min-width: 1100px) {
-  .hero {
-    display: block;
-    /* ends shortly after the logo/buttons; artwork keeps r1 scale, cropped at the bottom */
-    height: calc(470 * var(--s));
-    min-height: 0;
-    padding: 0;
-    text-align: left;
-  }
-
-  .backdrop,
-  .ribbon {
-    background-size: 100% auto;
-    background-position: center top;
-  }
-
-  /* desktop always gets the full-resolution ribbon */
-  .ribbon {
-    background-image: url('../../assets/images/hero-ribbon-3980.webp');
-  }
-
-  .backdrop::after {
-    display: none;
-  }
-
-  .content {
-    position: absolute;
-    left: calc(43 * var(--s));
-    top: calc(166 * var(--s));
-    align-items: flex-start;
-  }
-
-  .eyebrow {
-    gap: calc(13 * var(--s));
-    padding-left: calc(5.5 * var(--s));
-    font-size: calc(13 * var(--s));
-    letter-spacing: 0.529em;
-  }
-
-  .eyebrowLine {
-    width: calc(55 * var(--s));
-  }
-
-  .title {
-    margin-top: calc(11 * var(--s));
-    margin-left: calc(-4 * var(--s));
-    font-size: calc(59 * var(--s));
-  }
-
-  .tagline {
-    margin-top: calc(8.5 * var(--s));
-    font-size: calc(15.5 * var(--s));
-    line-height: 1;
-    letter-spacing: 0.092em;
-  }
-
-  .actions {
-    gap: calc(14 * var(--s));
-    margin-top: calc(22 * var(--s));
-  }
-
-  .button {
-    height: calc(33 * var(--s));
-    padding: 0;
-    font-size: max(calc(12 * var(--s)), 13.5px);
-  }
-
-  .register {
-    width: calc(131 * var(--s));
-  }
-
-  .explore {
-    width: calc(123 * var(--s));
-  }
-
-  .socials {
-    /* icon centres stay where the reference has them; chips grow around them */
-    --social-size: calc(13.2 * var(--s));
-    --social-chip: calc(27 * var(--s));
-    --social-gap: calc(3.2 * var(--s));
-    margin-top: calc(49.1 * var(--s));
-    margin-left: calc(-2.5 * var(--s));
-  }
-
-  .meta {
-    justify-content: flex-start;
-    gap: calc(9 * var(--s));
-    margin-top: calc(20 * var(--s));
-  }
-
-  .chip {
-    gap: calc(7 * var(--s));
-    height: calc(28 * var(--s));
-    padding: 0 calc(13 * var(--s));
-    font-size: max(calc(11.2 * var(--s)), 12.5px);
-  }
-
-  .chip svg {
-    width: calc(13 * var(--s));
-    height: calc(13 * var(--s));
-  }
-
-  .logoWrap {
-    position: absolute;
-    /* r1's logo size, shifted 35 design px toward the centre */
-    left: calc(650.9 * var(--s));
-    top: calc(156.8 * var(--s));
-  }
-
-  .logo {
-    width: calc(277 * var(--s));
-  }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(12px); } }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 112px 36px; gap: 30px; text-align: center; }
+  .organiser { margin-bottom: 20px; font-size: .68rem; letter-spacing: .04em; }
+  .content h1 { font-size: clamp(2rem, 11.3vw, 4.5rem); }
+  .tagline { margin-top: 14px; }
+  .pitch { font-size: .9rem; }
+  .dates { margin-top: 22px; font-size: 1rem; }
+  .actions { justify-content: center; gap: 10px; }
+  .actions a { padding-inline: 18px; }
+  .timer { margin: 26px auto 0; }
+  .emblem { --shield-width: min(55vw, 230px); }
+  .scroll { justify-self: center; }
 }

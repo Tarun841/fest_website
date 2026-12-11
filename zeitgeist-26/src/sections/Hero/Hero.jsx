@@ -1,63 +1,42 @@
+import { Link } from 'react-router-dom'
 import Logo from '../../components/common/Logo/Logo.jsx'
 import Button from '../../components/common/Button/Button.jsx'
+import Countdown from '../../components/common/Countdown.jsx'
 import RegisterButton from '../../components/common/RegisterButton.jsx'
-import SocialLinks from '../../components/common/SocialLinks/SocialLinks.jsx'
-import { SITE, TBA } from '../../data/site.js'
+import Sponsor from '../../components/common/Sponsor/Sponsor.jsx'
+import { SITE } from '../../data/site.js'
+import { glideTo } from '../../hooks/glideTo.js'
 import styles from './Hero.module.css'
 
-function Hero() {
+export default function Hero() {
   return (
-    <section className={styles.hero} id="home" aria-labelledby="hero-title">
-      {/* Ambient background + 3D ribbon (separate layer so it can move) */}
-      <div className={styles.backdrop} aria-hidden="true">
-        <div className={styles.ribbon} />
-      </div>
-
+    <section id="home" className={styles.hero}>
       <div className={styles.content}>
-        <p className={styles.eyebrow}>
-          Welcome to
-          <span className={styles.eyebrowLine} aria-hidden="true" />
-        </p>
-        <h1 className={styles.title} id="hero-title">
-          ZEITGEIST’26
-        </h1>
-        <p className={styles.tagline}>{SITE.motto}</p>
-
-        {/* when + where: right after the tagline, before the calls to action */}
-        <ul className={styles.meta} aria-label="Fest details">
-          <li className={`${styles.chip} glass`}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
-            </svg>
-            <span className="visually-hidden">Dates: </span>
-            {SITE.dates ?? `Dates ${TBA.toLowerCase()}`}
-          </li>
-          <li className={`${styles.chip} glass`}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Zm0-9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
-            </svg>
-            <span className="visually-hidden">Venue: </span>
-            {SITE.venue}
-          </li>
-        </ul>
-
+        <p className={styles.organiser}>Department of CSE · UCEK · JNTUK</p>
+        <h1>ZEITGEIST<span>’26</span></h1>
+        <p className={styles.tagline}>{SITE.tagline}</p>
+        <p className={styles.pitch}>Code. Create. Connect.</p>
+        <p className={styles.dates}>{SITE.dates}</p>
         <div className={styles.actions}>
-          <RegisterButton className={`${styles.button} ${styles.register}`}>
-            Register Now <span aria-hidden="true">→</span>
-          </RegisterButton>
-          <Button to="/#events" variant="outline" className={`${styles.button} ${styles.explore}`}>
-            Explore Events
-          </Button>
+          <RegisterButton>Registration</RegisterButton>
+          <Button to="/events" variant="outline">Explore Events</Button>
         </div>
-
-        <SocialLinks className={styles.socials} />
+        <div className={styles.timer}><Countdown /></div>
       </div>
-
-      <div className={styles.logoWrap}>
-        <Logo variant="full" className={styles.logo} />
+      <div className={styles.emblem}>
+        <div className={styles.logoWrap} data-shield-slot aria-hidden="true">
+          <Logo variant="mark" title="" />
+        </div>
+        <button
+          className={styles.shieldHandle}
+          type="button"
+          data-shield-handle
+          aria-label="Spin the Zeitgeist shield"
+          aria-description="Drag sideways or use the arrow keys to turn the shield. When released it spins back to where it started."
+        />
+        <Sponsor className={styles.sponsor} />
       </div>
+      <Link className={styles.scroll} to="/#about" onClick={() => glideTo(document.getElementById('about'))}><span aria-hidden="true" /> Discover the fest</Link>
     </section>
   )
 }
-
-export default Hero

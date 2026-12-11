@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Logo from '../../common/Logo/Logo.jsx'
 import RegisterButton from '../../common/RegisterButton.jsx'
-import { MORE_LINKS, NAV_LINKS, SECTION_IDS } from '../../../data/navigation.js'
+import { MORE_LINKS, NAV_LINKS, PAGE_LINKS, SECTION_IDS } from '../../../data/navigation.js'
 import { useActiveSection } from '../../../hooks/useActiveSection.js'
+import { glideTo } from '../../../hooks/glideTo.js'
 import styles from './Navbar.module.css'
 
 
@@ -12,20 +13,54 @@ function Navbar() {
   const [moreOpen, setMoreOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const moreRef = useRef(null)
+  const linksRef = useRef(null)
+  const previewRef = useRef(null)
+  const toggleRef = useRef(null)
   const { pathname, hash } = useLocation()
   const onHome = pathname === '/'
   const spied = useActiveSection(SECTION_IDS, onHome)
   // on the home page: the section in view; on event pages: "events"
-  const activeId = onHome ? spied ?? 'home' : pathname.startsWith('/events') ? 'events' : null
+  const activeId = onHome ? spied ?? 'home' : PAGE_LINKS.find((l) => pathname.startsWith(l.to))?.id ?? null
   const moreActive = MORE_LINKS.some((l) => l.id === activeId)
 
-  // Clicking the section you are already on (same hash) still scrolls to it
+  function moveIndicator(link) {
+    const list = linksRef.current
+    if (!list) return
+    list.style.setProperty('--indicator-opacity', link?.offsetWidth ? '1' : '0')
+    if (!link?.offsetWidth) return
+    const bounds = link.getBoundingClientRect()
+    list.style.setProperty('--indicator-x', `${bounds.left - list.getBoundingClientRect().left}px`)
+    list.style.setProperty('--indicator-width', `${bounds.width}px`)
+  }
+
+  function refreshIndicator() {
+    moveIndicator(previewRef.current ?? linksRef.current?.querySelector(`.${styles.active}`))
+  }
+
+  function previewIndicator(event) {
+    previewRef.current = event.currentTarget
+    refreshIndicator()
+  }
+
+  function restoreIndicator() {
+    previewRef.current = null
+    refreshIndicator()
+  }
+
+  useLayoutEffect(() => {
+    refreshIndicator()
+    const observer = new ResizeObserver(refreshIndicator)
+    observer.observe(linksRef.current)
+    for (const item of linksRef.current.children) observer.observe(item)
+    return () => observer.disconnect()
+  }, [activeId])
+
+  // On the home page, start the section glide on the click itself (also when the
+  // hash is unchanged); the router's own scroll for the same target is then a no-op.
   const goTo = (id) => {
     setMenuOpen(false)
     setMoreOpen(false)
-    if (onHome && hash === `#${id}`) {
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    if (onHome) glideTo(document.getElementById(id))
   }
 
   // Close menus on navigation
@@ -50,9 +85,13 @@ function Navbar() {
     if (!menuOpen) return undefined
     const root = document.documentElement
     const previous = root.style.overflow
+    const desktop = window.matchMedia('(min-width: 1100px)')
+    const onResize = () => { if (desktop.matches) setMenuOpen(false) }
     root.style.overflow = 'hidden'
+    desktop.addEventListener('change', onResize)
     return () => {
       root.style.overflow = previous
+      desktop.removeEventListener('change', onResize)
     }
   }, [menuOpen])
 
@@ -65,6 +104,10 @@ function Navbar() {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') {
+        const toggle = toggleRef.current
+        const more = moreRef.current?.querySelector('button')
+        if (toggle?.getAttribute('aria-expanded') === 'true') toggle.focus()
+        if (more?.getAttribute('aria-expanded') === 'true') more.focus()
         setMenuOpen(false)
         setMoreOpen(false)
       }
@@ -83,6 +126,7 @@ function Navbar() {
   return (
     <header className={styles.header}>
       <nav className={`${styles.nav} glass ${scrolled ? styles.scrolled : ''}`} aria-label="Main">
+        <div className={`${styles.navGroup} glass`}>
         <Link
           to="/#home"
           replace={onHome}
@@ -97,6 +141,7 @@ function Navbar() {
         <div className={styles.mobileActions}>
           <RegisterButton className={styles.mobileCta}>Register</RegisterButton>
           <button
+            ref={toggleRef}
             type="button"
             className={`${styles.toggle} ${menuOpen ? styles.toggleOpen : ''}`}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -111,7 +156,10 @@ function Navbar() {
         </div>
 
         <div id="main-menu" className={`${styles.menu} ${menuOpen ? styles.menuOpen : ''}`}>
-          <ul className={styles.links}>
+          <ul ref={linksRef} className={styles.links} onPointerLeave={restoreIndicator}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) restoreIndicator()
+            }}>
             {NAV_LINKS.map(({ label, id, to }) => (
               <li key={id} className={styles.item}>
                 <Link
@@ -119,6 +167,8 @@ function Navbar() {
                   replace={onHome}
                   className={`${styles.link} ${activeId === id ? styles.active : ''}`}
                   aria-current={activeId === id ? 'location' : undefined}
+                  onPointerEnter={previewIndicator}
+                  onFocus={previewIndicator}
                   onClick={() => goTo(id)}
                 >
                   {label}
@@ -133,6 +183,8 @@ function Navbar() {
                 className={`${styles.link} ${styles.moreButton} ${moreActive ? styles.active : ''}`}
                 aria-expanded={moreOpen}
                 aria-controls="more-menu"
+                onPointerEnter={previewIndicator}
+                onFocus={previewIndicator}
                 onClick={() => setMoreOpen((open) => !open)}
               >
                 More
@@ -157,8 +209,9 @@ function Navbar() {
               </ul>
             </li>
           </ul>
-          <RegisterButton className={styles.cta} />
         </div>
+        </div>
+        <RegisterButton className={styles.cta} />
       </nav>
     </header>
   )

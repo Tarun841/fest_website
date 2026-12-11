@@ -1,36 +1,32 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import Layout from './components/layout/Layout.jsx'
-import HomePage from './pages/HomePage.jsx'
-import EventDetailPage from './pages/EventDetailPage.jsx'
-import NotFoundPage from './pages/NotFoundPage.jsx'
+import { lazy, Suspense, useCallback, useState } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { markLaunched, siteIsOpen } from './launch/siteMode.js'
 
-// One continuous page; event details open on their own route.
-// Sitemap paths from the design brief stay valid and lead to their section.
-const SECTION_ROUTES = {
-  about: 'about',
-  events: 'events',
-  hackathon: 'hackathon',
-  schedule: 'schedule',
-  gallery: 'gallery',
-  cultivo: 'cultivo',
-  team: 'team',
-  sponsors: 'sponsors',
-  contact: 'contact',
-}
+// Each screen is its own download, so "Coming Soon" visitors never load the 3D site.
+const FestRoutes = lazy(() => import('./FestRoutes.jsx'))
+const ComingSoonPage = lazy(() => import('./launch/ComingSoonPage.jsx'))
+const LaunchPage = lazy(() => import('./launch/LaunchPage.jsx'))
 
+/*
+ * /launch is always the launch page. Every other path shows the full site once it
+ * is open (VITE_SITE_MODE=live, or launched in this browser), "Coming Soon" until then.
+ */
 function App() {
+  const [open, setOpen] = useState(siteIsOpen)
+  const launch = useCallback(() => {
+    markLaunched()
+    setOpen(true)
+  }, [])
+  const reset = useCallback(() => setOpen(siteIsOpen()), [])
+
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="events/:slug" element={<EventDetailPage />} />
-          {Object.entries(SECTION_ROUTES).map(([path, id]) => (
-            <Route key={path} path={path} element={<Navigate to={`/#${id}`} replace />} />
-          ))}
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
+      <Suspense fallback={<div className="app-loading" aria-hidden="true" />}>
+        <Routes>
+          <Route path="/launch" element={<LaunchPage onLaunch={launch} onReset={reset} />} />
+          <Route path="*" element={open ? <FestRoutes /> : <ComingSoonPage />} />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }
