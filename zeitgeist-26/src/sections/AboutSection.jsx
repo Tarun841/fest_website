@@ -16,21 +16,21 @@ const CodeIcon = () => (
 
 const ORGS = [
   {
-    eyebrow: '01 / The University',
+    eyebrow: 'The University',
     name: 'JNTUK',
     full: 'Jawaharlal Nehru Technological University Kakinada',
     text: 'Fostering technical education, research and innovation.',
     mark: <img src="/jntuk-logo.png" alt="JNTUK seal" width="281" height="316" />,
   },
   {
-    eyebrow: '02 / The Institution',
+    eyebrow: 'The Institution',
     name: 'UCEK',
     full: 'University College of Engineering Kakinada (A)',
     text: 'A legacy of engineering education and academic excellence since 1946.',
     mark: <UniversityIcon />,
   },
   {
-    eyebrow: '03 / The Organizer',
+    eyebrow: 'The Organizer',
     name: 'CSE',
     full: 'Department of Computer Science and Engineering',
     text: 'Inspiring technological innovation, creativity and student excellence.',
@@ -45,7 +45,7 @@ function AboutSection() {
         {/* each data-reveal group slides its children up in turn when it scrolls into view (useReveal) */}
         <div data-reveal>
           <p className={`${styles.eyebrow} ${styles.rise}`}>
-            01 / The Fest<span className={styles.grow} aria-hidden="true" />
+            The Fest<span className={styles.grow} aria-hidden="true" />
           </p>
           <div className={styles.intro}>
             <h2 id="about-title" className={styles.rise} style={{ '--i': 1 }}>About<br />Zeitgeist.</h2>

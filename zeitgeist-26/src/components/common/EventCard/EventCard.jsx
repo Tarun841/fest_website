@@ -22,7 +22,7 @@ function EventCard({ event }) {
           <h3 className={styles.title}>{event.title}</h3>
         </div>
       </div>
-      <p className={styles.desc}>{event.description}</p>
+      <p className={styles.desc}>{event.pitch || event.description}</p>
       <Link to={eventLink(event)} state={event.page ? undefined : { fromEvents: true }}
         className={styles.link} aria-label={`View details for ${event.title}`}>
         View details{' '}

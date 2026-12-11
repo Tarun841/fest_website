@@ -46,6 +46,7 @@ const waveVertex = `
 const waveFragment = `
   uniform float time;
   uniform float layer;
+  uniform float strength;
   uniform vec3 composition;
   varying vec2 surfaceUV;
   varying vec3 surfaceNormal;
@@ -105,7 +106,7 @@ const waveFragment = `
     float highlight = spine * (0.13 + wisps * 0.52);
     color = mix(color, mix(vec3(0.21, 0.68, 0.86), vec3(0.74, 0.32, 0.78), composition.z), highlight);
     float opacity = ends * feather * (density * (0.30 + 0.68 * wisps) + highlight * 0.60) * mix(0.98, 0.65, layer);
-    gl_FragColor = vec4(color * (0.23 + light), opacity);
+    gl_FragColor = vec4(color * (0.23 + light), opacity * strength);
     #include <colorspace_fragment>
   }
 `
@@ -179,10 +180,11 @@ export function createFestivalScene(page) {
 
   const wave = new THREE.Group()
   const waveTime = { value: 0 }
+  const waveStrength = { value: page.querySelector('#home') ? 0.85 : 0.12 }
   const composition = { value: new THREE.Vector3(2.1, 0.8, 0.25) }
   for (const layer of [1, 0.55, 0]) {
     const surface = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 150, 24), new THREE.ShaderMaterial({
-      uniforms: { time: waveTime, composition, layer: { value: layer } },
+      uniforms: { time: waveTime, strength: waveStrength, composition, layer: { value: layer } },
       vertexShader: waveVertex,
       fragmentShader: waveFragment,
       side: THREE.DoubleSide,
@@ -228,7 +230,7 @@ export function createFestivalScene(page) {
   let elapsed = 0
   let fitted = false
   let disposed = false
-  const hero = { handle: shieldHandle, turn: 0 }
+  const hero = { handle: shieldHandle, turn: 0, returnAt: 0 }
   const fullTurn = Math.PI * 2
   const interactions = new AbortController()
 
@@ -247,7 +249,10 @@ export function createFestivalScene(page) {
     }, options)
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
       handle.addEventListener(type, (event) => {
-        if (control.drag?.id === event.pointerId) control.drag = undefined
+        if (control.drag?.id === event.pointerId) {
+          control.drag = undefined
+          control.returnAt = performance.now() + 180
+        }
       }, options)
     }
     handle.addEventListener('keydown', (event) => {
@@ -255,9 +260,13 @@ export function createFestivalScene(page) {
       if (!direction) return
       event.preventDefault()
       control.turn += direction * Math.PI / 6
+      control.returnAt = performance.now() + 700
     }, options)
     handle.addEventListener('click', (event) => {
-      if (event.detail === 0) control.turn += fullTurn
+      if (event.detail === 0) {
+        control.turn += fullTurn
+        control.returnAt = performance.now() + 900
+      }
     }, options)
   }
 
@@ -298,10 +307,13 @@ export function createFestivalScene(page) {
     gaze.lerp(pointer, ease)
     shield.position.set(x + gaze.x * 0.12, y + gaze.y * 0.10, 0)
     shield.scale.setScalar(rect.width / width * worldWidth)
-    const yaw = hero.turn + (hero.drag ? 0 : gaze.x * 0.43)
-    shield.rotation.y = mix(shield.rotation.y, yaw, hero.drag ? Math.max(ease, 0.48) : ease)
-    shield.rotation.x += (-gaze.y * 0.29 + Math.sin(elapsed * 0.75) * 0.035 - shield.rotation.x) * ease
-    shield.rotation.z = -gaze.x * 0.072
+    // Settle at the nearest complete turn so release always restores the front face.
+    if (!hero.drag && now >= hero.returnAt) {
+      hero.turn = mix(hero.turn, Math.round(hero.turn / fullTurn) * fullTurn, 1 - Math.exp(-dt * 5))
+    }
+    shield.rotation.y = mix(shield.rotation.y, hero.turn, hero.drag ? Math.max(ease, 0.48) : ease)
+    shield.rotation.x = mix(shield.rotation.x, 0, ease)
+    shield.rotation.z = 0
     light.position.set(shield.visible ? -4 + gaze.x * 4 : -4, shield.visible ? 5 + gaze.y * 2 : 5, 8)
 
     let waveCenter = x
@@ -323,11 +335,13 @@ export function createFestivalScene(page) {
       tint = mix(tint, shape / 6, visibility)
     }
     const ambientVisibility = THREE.MathUtils.smoothstep(visibleContent, 0, height * 0.38)
-    const opacity = mix(ambientMaterials[0].opacity, ambientVisibility * 0.26, ease)
+    const opacity = mix(ambientMaterials[0].opacity, ambientVisibility * 0.035, ease)
     ambientMaterials.forEach((material) => { material.opacity = opacity })
-    ambientShield.visible = opacity > 0.012
-    ambientShield.scale.setScalar(Math.min(worldWidth * 0.88, worldHeight * 0.63))
-    ambientShield.rotation.set(Math.sin(elapsed * 0.32) * 0.07, Math.sin(elapsed * 0.48) * 0.22, 0)
+    ambientShield.visible = opacity > 0.005
+    ambientShield.scale.setScalar(Math.min(worldWidth * 0.55, worldHeight * 0.42))
+    ambientShield.rotation.set(0, 0, 0)
+    const heroProgress = markSlot ? THREE.MathUtils.smoothstep(window.scrollY, 0, height * 0.65) : 1
+    waveStrength.value = mix(waveStrength.value, mix(0.85, 0.12, heroProgress), ease)
 
     composition.value.set(
       mix(composition.value.x, waveCenter * 1.23, ease),

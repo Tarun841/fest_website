@@ -1,11 +1,11 @@
 :root {
-  --glass-fill: linear-gradient(145deg, #b9dbff25, #7b2cff12 56%, #a100ff17);
-  --glass-tint: #150b31bd;
+  --glass-fill: linear-gradient(145deg, #b9dbff0d, #7b2cff08 56%, #a100ff0a);
+  --glass-tint: #150b31ef;
   --glass-tint-strong: #130922f5;
-  --glass-border: #c4abff55;
+  --glass-border: #c4abff30;
   --glass-highlight: inset 0 1px #e3f0ff26;
   --glass-shadow: 0 20px 52px -27px #00071ded;
-  --glass-rim: linear-gradient(135deg, #84edff80, transparent 36%, transparent 65%, #d946ff8c);
+  --glass-rim: linear-gradient(135deg, #84edff30, transparent 36%, transparent 65%, #d946ff30);
   --glass-blur: blur(13px) saturate(128%);
   --button-primary-bg: #dda6ff;
   --button-primary-text: #08162b;

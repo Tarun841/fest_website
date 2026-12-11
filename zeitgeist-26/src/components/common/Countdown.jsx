@@ -54,18 +54,20 @@ function Countdown() {
   const d = parts[0].value, h = parts[1].value, m = parts[2].value
 
   return (
-    <div className={styles.countdown} role="timer" aria-label={`${d} days, ${h} hours, ${m} minutes to go`}>
-      {parts.map(({ label, value }, i) => (
-        <div key={label} className={styles.unit} aria-hidden="true">
-          {i > 0 && <span className={styles.sep}>:</span>}
-          <div className={styles.cell}>
-            <span className={styles.value}>
-              {[...String(value).padStart(2, '0')].map((c, j, a) => <Digit key={a.length - j} d={c} />)}
-            </span>
-            <span className={styles.label}>{label}</span>
+    <div className={styles.panel}>
+      <p className={styles.caption}>The countdown to Zeitgeist</p>
+      <div className={styles.countdown} role="timer" aria-label={`${d} days, ${h} hours, ${m} minutes to go`}>
+        {parts.map(({ label, value }) => (
+          <div key={label} className={styles.unit} aria-hidden="true">
+            <div className={styles.cell}>
+              <span className={styles.value}>
+                {[...String(value).padStart(2, '0')].map((c, j, a) => <Digit key={a.length - j} d={c} />)}
+              </span>
+              <span className={styles.label}>{label}</span>
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   )
 }

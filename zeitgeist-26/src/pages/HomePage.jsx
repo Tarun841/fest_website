@@ -72,32 +72,6 @@ function HomePage() {
 
   useFestivalScene(page, !reducedMotion)
 
-  // Hero → About page transition, driven by scroll so it plays for clicks and wheel alike:
-  // the hero sinks back (--leave 0→1) while About rises up into place (--enter 0→1).
-  useEffect(() => {
-    if (reducedMotion) return
-    const hero = page.current.querySelector('#home')
-    const about = page.current.querySelector('#about')
-    let frame
-    const update = () => {
-      frame = undefined
-      const vh = window.innerHeight
-      let top = 0 // About's layout position, ignoring its own transform
-      for (let el = about; el; el = el.offsetParent) top += el.offsetTop
-      hero.style.setProperty('--leave', Math.min(Math.max(window.scrollY / vh, 0), 1).toFixed(4))
-      about.style.setProperty('--enter', Math.min(Math.max(1 - (top - window.scrollY) / vh, 0), 1).toFixed(4))
-    }
-    const schedule = () => { frame ??= requestAnimationFrame(update) }
-    update()
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
-    }
-  }, [reducedMotion])
-
   usePageMeta(
     null,
     'ZEITGEIST’26 — A National-Level Technical Carnival by the Department of CSE, UCEK, JNTUK Kakinada.',
